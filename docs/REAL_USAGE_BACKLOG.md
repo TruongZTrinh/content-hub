@@ -15,6 +15,8 @@ No new observed owner bug reported in this continuation. Pending validation is n
 
 ## Features / improvements
 
+Delivered web-only 0.3.1: per-photo carousel replacement, staged previews, atomic blob/state Save and discard preservation. See VALIDATION_WEB_0.3.1.md. Historical P0 preview and Android 0.3.0 remain available. Managed orphan-blob cleanup remains future work.
+
 Track web per-photo relinking, batch channel assignment, repost/history expansion, classification refinements and safe-area guidance separately from P0 bugs. Background closed-app scans and desktop native watching remain future adapters. See P0_DELIVERY.md for implemented platform boundaries.
 
 Do not silently replace/rebuild the installed baseline. No public release without owner approval.

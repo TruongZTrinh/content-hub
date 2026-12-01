@@ -1,5 +1,7 @@
 # Content Hub
 
+Latest web-only patch: **0.3.1**, per-photo carousel replacement with atomic Save and safe discard. [Release/preview](docs/RELEASE_WEB_0.3.1.md), [current evidence](docs/VALIDATION_WEB_0.3.1.md). Android/core remain 0.3.0; the existing APK is preserved.
+
 A local content library and manual publishing assistant. Match media and caption files, prepare posts, and track publication separately for each channel.
 
 ## P0 preview: 0.3.0

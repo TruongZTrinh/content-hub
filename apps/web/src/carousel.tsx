@@ -6,10 +6,16 @@ import { assetUrl } from "./storage";
 export function Carousel({
   content,
   change,
+  replace,
+  stagedFiles,
+  busy,
   t,
 }: {
   content: ContentItem;
   change: (c: ContentItem) => void;
+  replace: (id: string, file: File) => Promise<void>;
+  stagedFiles: Record<string, File>;
+  busy: boolean;
   t: (s: string) => string;
 }) {
   const assets = contentAssets(content),
@@ -19,7 +25,9 @@ export function Carousel({
     const made: string[] = [];
     Promise.all(
       assets.map(async (a) => {
-        const url = await assetUrl(a.id);
+        const url = stagedFiles[a.id]
+          ? URL.createObjectURL(stagedFiles[a.id])
+          : await assetUrl(a.id);
         if (url) made.push(url);
         return [a.id, url];
       }),
@@ -31,7 +39,7 @@ export function Carousel({
       cancelled = true;
       made.forEach(URL.revokeObjectURL);
     };
-  }, [content.assets, content.mediaAssetId]);
+  }, [content.assets, content.mediaAssetId, stagedFiles]);
   if (assets.length < 2) return null;
   function update(next: typeof assets) {
     change({
@@ -78,10 +86,25 @@ export function Carousel({
             <span>
               {index + 1}. {a.filename}
             </span>
+            <label>
+              {t("Replace photo")}
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                disabled={busy}
+                aria-label={`${t("Replace photo")}: ${a.filename}`}
+                name={`replace-photo-${a.id}`}
+                onChange={(event) => {
+                  const file = event.currentTarget.files?.[0];
+                  event.currentTarget.value = "";
+                  if (file) void replace(a.id, file);
+                }}
+              />
+            </label>
             <div className="row wrap">
               <button
                 type="button"
-                disabled={index === 0}
+                disabled={busy || index === 0}
                 onClick={() => move(index, -1)}
                 aria-label={`${t("Move earlier")}: ${a.filename}`}
               >
@@ -89,7 +112,7 @@ export function Carousel({
               </button>
               <button
                 type="button"
-                disabled={index === assets.length - 1}
+                disabled={busy || index === assets.length - 1}
                 onClick={() => move(index, 1)}
                 aria-label={`${t("Move later")}: ${a.filename}`}
               >
@@ -97,6 +120,7 @@ export function Carousel({
               </button>
               <button
                 type="button"
+                disabled={busy}
                 onClick={() => update(assets.filter((v) => v.id !== a.id))}
                 aria-label={`${t("Remove photo")}: ${a.filename}`}
               >

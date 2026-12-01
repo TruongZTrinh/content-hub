@@ -113,6 +113,19 @@ type Reviewed = Match & {
 const errorText = (e: unknown) =>
   e instanceof Error ? e.message : "Something went wrong. Try again.";
 const vi: Record<string, string> = {
+  "Save or discard photo replacements before relinking media.":
+    "Lưu hoặc hủy ảnh thay thế trước khi liên kết lại tệp.",
+  "Use Replace photo beside each image to preserve the carousel.":
+    "Dùng Thay ảnh bên cạnh từng ảnh để giữ nguyên bộ ảnh.",
+  "Replacement photos must be 25 MB or smaller.":
+    "Ảnh thay thế phải từ 25 MB trở xuống.",
+  "Save or discard replacements before adding more than 100 MB.":
+    "Lưu hoặc hủy thay đổi trước khi thêm quá 100 MB ảnh thay thế.",
+  "Choose a PNG, JPEG or WebP photo.": "Chọn ảnh PNG, JPEG hoặc WebP.",
+  "Replacement photo exceeds 40 megapixels.":
+    "Ảnh thay thế vượt quá 40 megapixel.",
+  "Photo replaced in this draft. Save changes to keep it.":
+    "Đã thay ảnh trong bản nháp. Lưu thay đổi để giữ ảnh này.",
   ...vietnamese,
   Library: "Thư viện",
   Import: "Nhập nội dung",
@@ -165,6 +178,9 @@ export default function ContentHub() {
     [selected, setSelected] = useState<string[]>([]),
     [folderFilter, setFolderFilter] = useState("all");
   const importCancelled = useRef(false);
+  const [pendingPhotos, setPendingPhotos] = useState<Record<string, File>>({});
+  const photoEditorId = editor?.kind === "content" ? editor.value.id : "";
+  useEffect(() => setPendingPhotos({}), [photoEditorId]);
   const latest = useRef<ReturnTypeOfLibrary | null>(null);
   const { theme, setTheme, language, setLanguage } = usePreferences();
   const { notify, toastView } = useToast();
@@ -225,7 +241,12 @@ export default function ContentHub() {
     let cancelled = false;
     let url = "";
     if (editor?.kind === "content" && editor.value.mediaAssetId)
-      assetUrl(editor.value.mediaAssetId).then((v) => {
+      (pendingPhotos[editor.value.mediaAssetId]
+        ? Promise.resolve(
+            URL.createObjectURL(pendingPhotos[editor.value.mediaAssetId]),
+          )
+        : assetUrl(editor.value.mediaAssetId)
+      ).then((v) => {
         url = v;
         if (!cancelled) setPreviewUrl(v);
         else if (v) URL.revokeObjectURL(v);
@@ -235,7 +256,7 @@ export default function ContentHub() {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [editor]);
+  }, [editor, pendingPhotos]);
   function go(s: Section) {
     setSection(s);
     setError("");
@@ -581,7 +602,25 @@ export default function ContentHub() {
           f.confirm === "on",
           String(f.url),
         );
-      await persist(next);
+      if (editor.kind === "content" && Object.keys(pendingPhotos).length) {
+        const valid = validateLibrary(next);
+        const references = new Set(
+          valid.contents.flatMap((c) => [
+            ...contentAssets(c).map((a) => a.id),
+            c.thumbnailId,
+          ]),
+        );
+        await db.transaction("rw", db.assets, db.state, async () => {
+          await db.assets.bulkPut(
+            Object.entries(pendingPhotos)
+              .filter(([id]) => references.has(id))
+              .map(([id, file]) => ({ id, blob: file, name: file.name })),
+          );
+          await db.state.put({ id: "library", value: valid });
+        });
+        latest.current = valid;
+        setData(valid);
+      } else await persist(next);
       setEditor(null);
       notify(
         editor.kind === "publish" ? "Publishing history updated" : "Saved",
@@ -677,17 +716,20 @@ export default function ContentHub() {
     });
   }
   async function relink(c: ContentItem, file: File) {
-    if (
-      c.assets.length > 1 &&
-      !confirm(
-        `Replace all ${c.assets.length} carousel photos with one file? Save caption edits first. Original source files are preserved.`,
-      )
-    )
+    if (c.assets.length > 1) {
+      notify(
+        t("Use Replace photo beside each image to preserve the carousel."),
+      );
       return;
+    }
     await action(async () => {
+      if (Object.keys(pendingPhotos).length)
+        throw Error(
+          t("Save or discard photo replacements before relinking media."),
+        );
+      if (file.size > limits.entry) throw Error("Media exceeds 250 MB.");
       const id = crypto.randomUUID(),
         bytes = new Uint8Array(await file.arrayBuffer());
-      if (file.size > limits.entry) throw Error("Media exceeds 250 MB.");
       validateMedia(bytes, file.name);
       const thumb = file.type.startsWith("video")
           ? await thumbnail(file)
@@ -723,6 +765,98 @@ export default function ContentHub() {
       setData(next);
       setEditor(null);
       notify("Media relinked");
+    });
+  }
+  async function replacePhoto(contentId: string, assetId: string, file: File) {
+    await action(async () => {
+      if (file.size > 25 * 1024 * 1024)
+        throw Error(t("Replacement photos must be 25 MB or smaller."));
+      if (
+        Object.entries(pendingPhotos).reduce(
+          (size, [id, photo]) => size + (id === assetId ? 0 : photo.size),
+          file.size,
+        ) >
+        100 * 1024 * 1024
+      )
+        throw Error(
+          t("Save or discard replacements before adding more than 100 MB."),
+        );
+      const mimeType = mimeFor(file.name);
+      if (!mimeType.startsWith("image/"))
+        throw Error(t("Choose a PNG, JPEG or WebP photo."));
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      validateMedia(bytes, file.name);
+      const bitmap = await createImageBitmap(file);
+      const dimensions = { width: bitmap.width, height: bitmap.height };
+      try {
+        if (bitmap.width * bitmap.height > 40_000_000)
+          throw Error(t("Replacement photo exceeds 40 megapixels."));
+      } finally {
+        bitmap.close();
+      }
+      const id = crypto.randomUUID(),
+        hash = await hashFile(bytes);
+      const snapshot =
+        editor?.kind === "content" && editor.value.id === contentId
+          ? editor.value
+          : undefined;
+      if (!snapshot?.assets.some((a) => a.id === assetId))
+        throw Error("Photo changed. Reopen content details.");
+      const sizes = await Promise.all(
+        snapshot.assets.map(async (a) =>
+          a.id === assetId
+            ? file.size
+            : (pendingPhotos[a.id]?.size ??
+              (await db.assets.get(a.id))?.blob.size),
+        ),
+      );
+      const totalSize = sizes.every((size) => size !== undefined)
+        ? sizes.reduce<number>((sum, size) => sum + (size ?? 0), 0)
+        : 0;
+      const photo = new File([file], file.name, {
+        type: mimeType,
+        lastModified: file.lastModified,
+      });
+      setPendingPhotos((previous) => {
+        const next = { ...previous, [id]: photo };
+        delete next[assetId];
+        return next;
+      });
+      setEditor((previous) => {
+        if (
+          previous?.kind !== "content" ||
+          previous.value.id !== contentId ||
+          !previous.value.assets.some((a) => a.id === assetId)
+        )
+          return previous;
+        const assets = previous.value.assets.map((a) =>
+          a.id === assetId ? { id, filename: file.name, mimeType, hash } : a,
+        );
+        return {
+          kind: "content",
+          value: {
+            ...previous.value,
+            assets,
+            mediaAssetId: assets[0].id,
+            sourceFileName: assets[0].filename,
+            thumbnailId: assets[0].id,
+            hash: assets
+              .map((a) => a.hash)
+              .sort()
+              .join(":"),
+            fileSize: totalSize,
+            width:
+              previous.value.assets[0].id === assetId
+                ? dimensions.width
+                : previous.value.width,
+            height:
+              previous.value.assets[0].id === assetId
+                ? dimensions.height
+                : previous.value.height,
+          },
+        };
+      });
+      notify(t("Photo replaced in this draft. Save changes to keep it."));
     });
   }
   if (!data)
@@ -2005,6 +2139,11 @@ export default function ContentHub() {
                   <Carousel
                     content={currentContent}
                     change={(value) => setEditor({ kind: "content", value })}
+                    replace={(assetId, file) =>
+                      replacePhoto(currentContent.id, assetId, file)
+                    }
+                    stagedFiles={pendingPhotos}
+                    busy={busy}
                     t={t}
                   />
                   {!!currentContent.originalCaptionText && (
@@ -2020,18 +2159,21 @@ export default function ContentHub() {
                       </pre>
                     </details>
                   )}
-                  <label>
-                    {t("Relink media")}
-                    <input
-                      type="file"
-                      accept="video/mp4,video/quicktime,image/png,image/jpeg,image/webp"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) relink(currentContent, file);
-                      }}
-                      name="relink-media"
-                    />
-                  </label>
+                  {currentContent.assets.length < 2 &&
+                    !Object.keys(pendingPhotos).length && (
+                      <label>
+                        {t("Relink media")}
+                        <input
+                          type="file"
+                          accept="video/mp4,video/quicktime,image/png,image/jpeg,image/webp"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) relink(currentContent, file);
+                          }}
+                          name="relink-media"
+                        />
+                      </label>
+                    )}
                   <div className="row wrap">
                     <button type="button" onClick={() => copy(currentContent)}>
                       <Copy size={15} aria-hidden="true" />

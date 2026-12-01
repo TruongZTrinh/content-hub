@@ -705,14 +705,19 @@ th {
 }
 .skip {
   position: fixed;
-  top: -100px;
+  top: 10px;
   left: 10px;
   z-index: 100;
   background: var(--surface);
   padding: 12px;
 }
-.skip:focus {
-  top: 10px;
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
 }
 .content-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -1,5 +1,7 @@
 # Development progress
 
+2026-12-01 web 0.3.1: per-photo carousel repair preserving other photos and draft edits; staged images commit atomically and discard does not alter stored data. Twenty-six shared tests, typechecks/format, production export, six selected browser regressions (including quota rollback), two offline tests and six new carousel axe states passed. Separate static preview packaged, source baseline and Android APK preserved. See VALIDATION_WEB_0.3.1.md.
+
 ## Current: P0 preview 0.3.0 (2026-12-01)
 
 Android Smart Inbox, persistent SAF sources, incremental discovery, system media picking, incoming/outgoing multiple-file sharing, ordered photo carousels, structured captions and configurable channel suggestions are implemented. Shared schema V3 migrates V1/V2 without changing storage identities. Manual per-channel publishing confirmation remains required; prepared text is preserved with the task.
