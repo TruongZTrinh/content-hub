@@ -1,0 +1,37 @@
+{
+  "name": "content-hub",
+  "private": true,
+  "version": "0.3.0",
+  "packageManager": "pnpm@10.23.0",
+  "scripts": {
+    "dev": "pnpm --filter @content/web dev",
+    "mobile": "pnpm --filter @content/mobile start",
+    "android": "pnpm --filter @content/mobile android",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "vitest run",
+    "test:e2e": "pnpm --filter @content/web test:e2e",
+    "test:offline": "pnpm --filter @content/web exec playwright test --config playwright.production.config.ts",
+    "format:check": "prettier --check \"apps/web/app/**/*.{ts,tsx,css}\" \"apps/web/src/**/*.{ts,tsx}\" \"apps/mobile/app/**/*.tsx\" \"apps/mobile/src/**/*.tsx\" \"packages/core/src/*.ts\""
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.58.2",
+    "@types/node": "22.19.11",
+    "prettier": "3.8.1",
+    "turbo": "2.8.10",
+    "typescript": "5.9.3",
+    "vitest": "4.0.18"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "zod": "4.6.7",
+      "decode-uri-component": "0.5.1",
+      "@expo/cli>glob": "14.0.2",
+      "@expo/config-plugins>glob": "14.0.2"
+    }
+  }
+}

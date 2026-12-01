@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01",
+  "package": "com.personal.contenthub",
+  "variant": "debug development client",
+  "abi": [
+    "arm64-v8a"
+  ],
+  "apk": "artifacts/android/content-hub-debug-arm64.apk",
+  "bytes": 73892332,
+  "sha256": "b58810fece6f7d669639aa35865172f93672432005c794935aa8de9516434df0",
+  "sqlcipher_symbol_marker": false,
+  "automatic_android_backup": false,
+  "requires_metro_server": true,
+  "owner_signed_release": false,
+  "physical_device_tested": false
+}

@@ -1,0 +1,23 @@
+node_modules/
+.next/
+out/
+.expo/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env*
+!.env.example
+android/
+ios/
+*.apk
+*.aab
+.turbo/
+*.tsbuildinfo
+*.log
+artifacts/
+
+# Local V2 logs and generated browser engine assets
+docs/*-v2-build.log
+docs/format-v2.log
+apps/web/public/ffmpeg/

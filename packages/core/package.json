@@ -1,0 +1,22 @@
+{
+  "name": "@content/core",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./import-engine": "./src/import-engine.ts",
+    "./localization": "./src/localization.ts",
+    "./media-engine": "./src/media-engine.ts",
+    "./discovery-engine": "./src/discovery-engine.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "jszip": "3.10.1",
+    "fast-xml-parser": "5.12.1"
+  },
+  "devDependencies": {}
+}

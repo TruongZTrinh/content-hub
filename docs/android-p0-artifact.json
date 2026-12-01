@@ -1,0 +1,17 @@
+{
+    "date":  "2026-12-01",
+    "version":  "0.3.0",
+    "versionCode":  3,
+    "schemaVersion":  3,
+    "package":  "com.personal.contenthub",
+    "abi":  "arm64-v8a",
+    "artifact":  "artifacts/android/content-hub-p0-0.3.0-preview-arm64.apk",
+    "bytes":  43815478,
+    "sha256":  "10cd2c0e9611717d500dc5ae9d6e2c588bab3fde3050f4473a884a218c2e3080",
+    "embeddedBundleBytes":  2770908,
+    "variant":  "release",
+    "signing":  "repository development key; not owner production signing",
+    "gradleExitCode":  0,
+    "physicalDeviceVerified":  false,
+    "requiresMetro":  false
+}

@@ -1,0 +1,10 @@
+import { mkdir, copyFile, cp, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+const require = createRequire(import.meta.url);
+const core = join(dirname(require.resolve("@ffmpeg/core")), "../esm");
+const client = join(dirname(require.resolve("@ffmpeg/ffmpeg")), "../esm");
+await mkdir("public/ffmpeg", { recursive: true });
+await cp(client, "public/ffmpeg/client", { recursive: true });
+for (const file of ["ffmpeg-core.js", "ffmpeg-core.wasm"]) await copyFile(join(core, file), `public/ffmpeg/${file}`);
+await writeFile("public/ffmpeg/NOTICE.txt", "FFmpeg.wasm core 0.12.10. GPL-2.0-or-later. Source and build recipes: https://github.com/ffmpegwasm/ffmpeg.wasm/tree/v0.12.10 . FFmpeg source: https://ffmpeg.org . Review docs/FFMPEG_INTEGRATION.md before redistribution.\n");

@@ -1,0 +1,44 @@
+{
+  "expo": {
+    "name": "Content Hub",
+    "slug": "content-hub",
+    "scheme": "contenthub",
+    "version": "0.3.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.personal.contenthub",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
+      "versionCode": 3
+    },
+    "ios": {
+      "bundleIdentifier": "com.personal.contenthub",
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Unlock your local account directory."
+      },
+      "buildNumber": "3"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-dev-client",
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": false
+        }
+      ],
+      "expo-secure-store",
+      "expo-local-authentication",
+      "expo-notifications",
+      "expo-video",
+      "expo-system-ui",
+      "./plugins/withShortcuts",
+      "./plugins/withMediaEngine",
+      "./plugins/withInbox"
+    ],
+    "icon": "./assets/icon.png"
+  }
+}

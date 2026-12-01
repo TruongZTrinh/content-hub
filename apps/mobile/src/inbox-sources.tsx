@@ -1,0 +1,180 @@
+import { useState } from "react";
+import { Alert, Text } from "react-native";
+import * as Crypto from "expo-crypto";
+import type { Library } from "@content/core";
+import { inboxBridge } from "./inbox";
+import { Btn, Card, Chips, Heading, type Palette } from "./ui";
+
+export function InboxSources({
+  library,
+  p,
+  busy,
+  save,
+  scan,
+  execute,
+  pickMedia,
+}: {
+  library: Library;
+  p: Palette;
+  busy: boolean;
+  save: (d: Library) => Promise<void>;
+  scan: () => Promise<void>;
+  execute: (fn: () => Promise<void>) => Promise<void>;
+  pickMedia: () => Promise<void>;
+}) {
+  const [error, setError] = useState("");
+  const [working, setWorking] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  async function action(fn: () => Promise<void>) {
+    setWorking(true);
+    setError("");
+    try {
+      await execute(fn);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Try again.");
+    } finally {
+      setWorking(false);
+    }
+  }
+  return (
+    <Card p={p}>
+      <Heading p={p}>Inbox sources</Heading>
+      <Text style={{ color: p.muted }}>
+        {p.t(
+          "Selected folders scan when you open or return to Content Hub. Originals stay in place.",
+        )}
+      </Text>
+      {!inboxBridge ? (
+        <Text style={{ color: p.muted }}>
+          {p.t(
+            "Rebuild the Android app to enable persistent folder access. File import remains available.",
+          )}
+        </Text>
+      ) : (
+        <>
+          <Btn
+            p={p}
+            disabled={busy || working}
+            onPress={() =>
+              void action(async () => {
+                const picked = await inboxBridge!.pickFolder();
+                if (!picked) return;
+                if (library.sources.some((s) => s.uri === picked.uri))
+                  throw Error("This folder is already connected.");
+                await save({
+                  ...library,
+                  sources: [
+                    ...library.sources,
+                    {
+                      ...picked,
+                      id: Crypto.randomUUID(),
+                      channelId: "",
+                      files: [],
+                      lastScan: "",
+                      error: "",
+                    },
+                  ],
+                });
+              })
+            }
+          >
+            Connect folder
+          </Btn>
+          <Btn p={p} disabled={busy || working} onPress={() => void scan()}>
+            Scan now
+          </Btn>
+        </>
+      )}
+      <Btn p={p} disabled={busy || working} onPress={() => void pickMedia()}>
+        Choose photos & videos
+      </Btn>
+      {!!library.sources.length && (
+        <Btn p={p} onPress={() => setExpanded(!expanded)}>
+          {expanded
+            ? "Hide sources"
+            : `Manage sources (${library.sources.length})`}
+        </Btn>
+      )}
+      {expanded &&
+        library.sources.map((source) => (
+          <Card p={p} key={source.id}>
+            <Heading p={p}>{source.name}</Heading>
+            <Text style={{ color: p.muted }}>
+              {source.lastScan
+                ? new Intl.DateTimeFormat(undefined, {
+                    dateStyle: "short",
+                    timeStyle: "short",
+                  }).format(new Date(source.lastScan))
+                : p.t("Not scanned yet")}
+            </Text>
+            {!!source.error && (
+              <Text accessibilityRole="alert" style={{ color: p.danger }}>
+                {source.error}
+              </Text>
+            )}
+            <Chips
+              p={p}
+              value={source.channelId}
+              items={[
+                { id: "", label: "Suggest from rules" },
+                ...library.channels.map((c) => ({ id: c.id, label: c.name })),
+              ]}
+              onChange={(id) =>
+                void action(() =>
+                  save({
+                    ...library,
+                    sources: library.sources.map((s) =>
+                      s.id === source.id ? { ...s, channelId: id } : s,
+                    ),
+                  }),
+                )
+              }
+            />
+            {source.files
+              .filter((f) => f.error)
+              .slice(0, 10)
+              .map((f) => (
+                <Text key={f.uri} style={{ color: p.danger }}>
+                  {f.name}: {f.error}
+                </Text>
+              ))}
+            <Btn
+              p={p}
+              disabled={busy || working}
+              danger
+              onPress={() =>
+                Alert.alert(
+                  p.t("Disconnect folder?"),
+                  p.t("Imported content and publishing history will be kept."),
+                  [
+                    { text: p.t("Cancel"), style: "cancel" },
+                    {
+                      text: p.t("Disconnect"),
+                      onPress: () =>
+                        void action(async () => {
+                          await save({
+                            ...library,
+                            sources: library.sources.filter(
+                              (s) => s.id !== source.id,
+                            ),
+                          });
+                          if (source.uri.startsWith("content:"))
+                            await inboxBridge?.releaseFolder(source.uri);
+                        }),
+                    },
+                  ],
+                )
+              }
+            >
+              Disconnect
+            </Btn>
+          </Card>
+        ))}
+      {!!error && (
+        <Text accessibilityRole="alert" style={{ color: p.danger }}>
+          {error}
+        </Text>
+      )}
+    </Card>
+  );
+}
