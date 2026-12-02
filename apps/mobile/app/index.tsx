@@ -1,4 +1,5 @@
 import { NativeMediaInspector } from "../src/media-inspector";
+import { createNativeBackup, prepareNativeBackup } from "../src/backup";
 import { BottomNav } from "../src/bottom-nav";
 import { NativeMediaStudio } from "../src/media-studio";
 import { useLocalSearchParams } from "expo-router";
@@ -780,6 +781,59 @@ export default function ContentApp() {
       notice("Publishing reminders updated");
     });
   }
+  async function exportCompleteBackup() {
+    await run(async () => {
+      setProgress(t("Preparing complete backup…"));
+      const uri = await createNativeBackup(current.current!);
+      // The receiver may read after the sharesheet closes. Native retains this
+      // app-owned export for up to 48h instead of deleting it immediately.
+      await Sharing.shareAsync(uri, {
+        mimeType: "application/zip",
+        dialogTitle: t("Complete library backup"),
+      });
+    });
+  }
+  async function restoreCompleteBackup() {
+    await run(async () => {
+      const result = await DocumentPicker.getDocumentAsync({
+        type: ["application/zip", "application/x-zip-compressed"],
+        copyToCacheDirectory: true,
+      });
+      if (result.canceled) return;
+      setProgress(t("Checking backup integrity…"));
+      const prepared = await prepareNativeBackup(result.assets[0].uri);
+      let accepted = false;
+      try {
+        accepted = await new Promise<boolean>((resolve) =>
+          Alert.alert(
+            t("Restore complete backup"),
+            p.language === "vi"
+              ? `Thay thư viện bằng ${prepared.manifest.library.contents.length} nội dung và ${prepared.manifest.assets.length} tệp? Hãy sao lưu trước. Tệp cũ được giữ đến khi bạn dọn thủ công.`
+              : `Replace your library with ${prepared.manifest.library.contents.length} content items and ${prepared.manifest.assets.length} files? Make a backup first. Old files stay until you clean them manually.`,
+            [
+              {
+                text: t("Cancel"),
+                style: "cancel",
+                onPress: () => resolve(false),
+              },
+              {
+                text: t("Restore complete backup"),
+                style: "destructive",
+                onPress: () => resolve(true),
+              },
+            ],
+            { cancelable: true, onDismiss: () => resolve(false) },
+          ),
+        );
+      } finally {
+        if (!accepted) await prepared.cancel();
+      }
+      if (!accepted) return;
+      setProgress(t("Restoring media…"));
+      await prepared.restore(persist);
+      notice(t("Complete backup restored"));
+    });
+  }
   async function exportMetadata() {
     await run(async () => {
       const file = new File(Paths.cache, `content-hub-${Date.now()}.json`);
@@ -1443,6 +1497,25 @@ export default function ContentApp() {
                     { id: "vi", label: "Tiếng Việt" },
                   ]}
                 />
+              </Card>
+              <Card p={p}>
+                <Heading p={p}>{t("Complete library backup")}</Heading>
+                <Text style={{ color: p.muted }}>
+                  {t(
+                    "Stream media, captions, channels and publishing history into one ZIP. Backups are not encrypted. Limits: 1 GB media, 250 MB per file, 499 files, 10 MB metadata.",
+                  )}
+                </Text>
+                <Btn p={p} disabled={busy} onPress={exportCompleteBackup}>
+                  {t("Share complete backup")}
+                </Btn>
+                <Btn p={p} disabled={busy} onPress={restoreCompleteBackup}>
+                  {t("Restore complete backup")}
+                </Btn>
+                <Text style={{ color: p.muted }}>
+                  {t(
+                    "Restores verify every media file before saving. Reconnect source folders on this device after restoring.",
+                  )}
+                </Text>
               </Card>
               <Card p={p}>
                 <Heading p={p}>{t("Your local workspace")}</Heading>

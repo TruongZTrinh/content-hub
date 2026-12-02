@@ -109,8 +109,53 @@ export function InboxSources({
             </Text>
             {!!source.error && (
               <Text accessibilityRole="alert" style={{ color: p.danger }}>
-                {source.error}
+                {p.t(source.error)}
               </Text>
+            )}
+            {inboxBridge && (!source.uri || !!source.error) && (
+              <Btn
+                p={p}
+                disabled={busy || working}
+                onPress={() =>
+                  void action(async () => {
+                    const picked = await inboxBridge!.pickFolder();
+                    if (!picked) return;
+                    if (
+                      library.sources.some(
+                        (s) => s.id !== source.id && s.uri === picked.uri,
+                      )
+                    )
+                      throw Error("This folder is already connected.");
+                    try {
+                      await save({
+                        ...library,
+                        sources: library.sources.map((s) =>
+                          s.id === source.id
+                            ? {
+                                ...s,
+                                ...picked,
+                                files: [],
+                                lastScan: "",
+                                error: "",
+                              }
+                            : s,
+                        ),
+                      });
+                    } catch (error) {
+                      if (picked.uri !== source.uri)
+                        await inboxBridge!.releaseFolder(picked.uri);
+                      throw error;
+                    }
+                    if (
+                      source.uri.startsWith("content:") &&
+                      source.uri !== picked.uri
+                    )
+                      await inboxBridge!.releaseFolder(source.uri);
+                  })
+                }
+              >
+                {p.t("Reconnect folder")}
+              </Btn>
             )}
             <Chips
               p={p}

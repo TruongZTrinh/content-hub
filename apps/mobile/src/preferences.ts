@@ -112,6 +112,14 @@ const vi: Record<string, string> = {
   "Published post URL (optional)": "URL bài đăng (tùy chọn)",
   "Confirm published": "Xác nhận đã đăng",
   "Your local workspace": "Không gian cục bộ",
+  "Complete library backup": "Sao lưu toàn bộ thư viện",
+  "Share complete backup": "Chia sẻ bản sao lưu toàn bộ",
+  "Restore complete backup": "Khôi phục bản sao lưu toàn bộ",
+  "Complete backup restored": "Đã khôi phục toàn bộ bản sao lưu",
+  "Stream media, captions, channels and publishing history into one ZIP. Backups are not encrypted. Limits: 1 GB media, 250 MB per file, 499 files, 10 MB metadata.":
+    "Đóng gói media, chú thích, kênh và lịch sử đăng thành ZIP mà không nạp toàn bộ media vào RAM. Bản sao không được mã hóa. Giới hạn: 1 GB media, 250 MB mỗi tệp, 499 tệp, 10 MB siêu dữ liệu.",
+  "Restores verify every media file before saving. Reconnect source folders on this device after restoring.":
+    "Kiểm tra từng tệp media trước khi lưu. Kết nối lại thư mục nguồn trên thiết bị này sau khi khôi phục.",
   "Export metadata backup": "Xuất bản sao siêu dữ liệu",
   "Restore metadata backup": "Khôi phục siêu dữ liệu",
   "Refresh publishing reminders": "Cập nhật nhắc đăng bài",
