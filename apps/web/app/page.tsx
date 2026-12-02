@@ -62,6 +62,7 @@ import {
   db,
   loadLibrary,
   saveLibrary,
+  commitLibrary,
   assetUrl,
   hashFile,
   thumbnail,
@@ -461,7 +462,7 @@ export default function ContentHub() {
       }
       if (importCancelled.current)
         throw Error("Import cancelled. Nothing saved.");
-      await db.transaction("rw", db.state, db.assets, async () => {
+      await commitLibrary(next, async () => {
         const refs = new Set(
           next.contents.flatMap((c) => [
             ...contentAssets(c).map((a) => a.id),
@@ -469,7 +470,6 @@ export default function ContentHub() {
           ]),
         );
         await db.assets.bulkPut(assets.filter((a) => refs.has(a.id)));
-        await db.state.put({ id: "library", value: validateLibrary(next) });
       });
       latest.current = next;
       setData(next);
@@ -610,13 +610,12 @@ export default function ContentHub() {
             c.thumbnailId,
           ]),
         );
-        await db.transaction("rw", db.assets, db.state, async () => {
+        await commitLibrary(valid, async () => {
           await db.assets.bulkPut(
             Object.entries(pendingPhotos)
               .filter(([id]) => references.has(id))
               .map(([id, file]) => ({ id, blob: file, name: file.name })),
           );
-          await db.state.put({ id: "library", value: valid });
         });
         latest.current = valid;
         setData(valid);
@@ -641,11 +640,10 @@ export default function ContentHub() {
         contents: d.contents.filter((v) => v.id !== c.id),
         tasks: d.tasks.filter((v) => v.contentId !== c.id),
       };
-      await db.transaction("rw", db.assets, db.state, async () => {
+      await commitLibrary(next, async () => {
         await db.assets.bulkDelete(
           [...contentAssets(c).map((a) => a.id), c.thumbnailId].filter(Boolean),
         );
-        await db.state.put({ id: "library", value: validateLibrary(next) });
       });
       latest.current = next;
       setData(next);
@@ -751,7 +749,7 @@ export default function ContentHub() {
             : x,
         ),
       };
-      await db.transaction("rw", db.assets, db.state, async () => {
+      await commitLibrary(next, async () => {
         await db.assets.put({ id, blob: file, name: file.name });
         if (thumb)
           await db.assets.put({
@@ -759,7 +757,6 @@ export default function ContentHub() {
             blob: thumb.blob,
             name: "thumbnail.jpg",
           });
-        await db.state.put({ id: "library", value: validateLibrary(next) });
       });
       latest.current = next;
       setData(next);
@@ -1021,9 +1018,8 @@ export default function ContentHub() {
                   ...latest.current!,
                   contents: [...latest.current!.contents, item],
                 });
-                await db.transaction("rw", db.state, db.assets, async () => {
+                await commitLibrary(next, async () => {
                   await db.assets.bulkPut(assets);
-                  await db.state.put({ id: "library", value: next });
                 });
                 latest.current = next;
                 setData(next);

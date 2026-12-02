@@ -1,5 +1,7 @@
 # Development progress
 
+2026-12-02 web concurrency fix: all metadata/media writes compare the loaded revision atomically before storage changes. Three new regressions and all 14 production browser tests pass; drafts survive rejected stale saves, legacy records remain readable, and quota rollback remains covered. See VALIDATION_WEB_CONCURRENCY_0.3.2.md. Native portability and full backup/restore are still in progress.
+
 2026-12-01 web 0.3.1: per-photo carousel repair preserving other photos and draft edits; staged images commit atomically and discard does not alter stored data. Twenty-six shared tests, typechecks/format, production export, six selected browser regressions (including quota rollback), two offline tests and six new carousel axe states passed. Separate static preview packaged, source baseline and Android APK preserved. See VALIDATION_WEB_0.3.1.md.
 
 ## Current: P0 preview 0.3.0 (2026-12-01)

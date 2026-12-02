@@ -8,7 +8,10 @@ import {
 } from "@content/core";
 import type { ReturnTypeOfLibrary } from "./types";
 class LibraryDatabase extends Dexie {
-  state!: Table<{ id: string; value: ReturnTypeOfLibrary }, string>;
+  state!: Table<
+    { id: string; value: ReturnTypeOfLibrary; revision?: number },
+    string
+  >;
   assets!: Table<{ id: string; blob: Blob; name: string }, string>;
   constructor() {
     super("content-hub");
@@ -16,12 +19,62 @@ class LibraryDatabase extends Dexie {
   }
 }
 export const db = new LibraryDatabase();
+let expectedRevision: number | null = null;
+let writes: Promise<void> = Promise.resolve();
+function revision(record: { revision?: number } | undefined) {
+  const value = record?.revision ?? 0;
+  if (!Number.isSafeInteger(value) || value < 0)
+    throw Error("The library revision is invalid. Restore a valid backup.");
+  return value;
+}
 export async function loadLibrary() {
   const record = await db.state.get("library");
-  return record ? validateLibrary(record.value) : null;
+  const value = record ? validateLibrary(record.value) : null;
+  expectedRevision = revision(record);
+  return value;
 }
-export async function saveLibrary(value: ReturnTypeOfLibrary) {
-  await db.state.put({ id: "library", value: validateLibrary(value) });
+/** One authoritative transaction for metadata and all associated asset changes.
+ * A stale tab must never overwrite a newer snapshot or delete its media.
+ * Legacy records have revision zero; the library payload/schema stays unchanged.
+ */
+export function commitLibrary(
+  value: ReturnTypeOfLibrary,
+  changeAssets: () => Promise<unknown> = async () => {},
+) {
+  if (Dexie.currentTransaction)
+    throw Error("Library commits must own their transaction.");
+  const valid = validateLibrary(value);
+  const expected = expectedRevision;
+  const task = writes
+    .catch(() => {})
+    .then(async () => {
+      if (expected === null)
+        throw Error("Wait for the library to finish opening.");
+      await db.transaction("rw", db.state, db.assets, async () => {
+        const stored = await db.state.get("library");
+        if (revision(stored) !== expected)
+          throw Error(
+            "Your library changed in another tab. Keep a copy of your edits, then reload this page before saving.",
+          );
+        if (!Number.isSafeInteger(expected + 1))
+          throw Error(
+            "The library revision limit was reached. Export a backup.",
+          );
+        await changeAssets();
+        await db.state.put({
+          id: "library",
+          value: valid,
+          revision: expected + 1,
+        });
+      });
+      // Advance only after the entire transaction commits; failed writes can retry.
+      expectedRevision = expected + 1;
+    });
+  writes = task;
+  return task;
+}
+export function saveLibrary(value: ReturnTypeOfLibrary) {
+  return commitLibrary(value);
 }
 export async function assetUrl(id: string) {
   const a = await db.assets.get(id);
@@ -43,17 +96,19 @@ export async function storeImport(
   }[],
   library: ReturnTypeOfLibrary,
 ) {
-  await db.transaction("rw", db.state, db.assets, async () => {
-    for (const item of items) await db.assets.bulkPut(item.assets);
-    await saveLibrary({
+  await commitLibrary(
+    {
       ...library,
       contents: [...library.contents, ...items.map((x) => x.content)],
       tasks: [
         ...library.tasks,
         ...items.flatMap((x) => (x.task ? [x.task] : [])),
       ],
-    });
-  });
+    },
+    async () => {
+      for (const item of items) await db.assets.bulkPut(item.assets);
+    },
+  );
 }
 export async function thumbnail(blob: Blob): Promise<{
   blob: Blob;
