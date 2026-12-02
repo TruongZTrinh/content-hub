@@ -1,4 +1,22 @@
 export const vietnamese: Record<string, string> = {
+  "Reconnect folder": "Kết nối lại thư mục",
+  "Choose this folder again on this device.":
+    "Chọn lại thư mục này trên thiết bị hiện tại.",
+  "Restoring media…": "Đang khôi phục media…",
+  "JSON metadata exports exclude media. Choose the complete backup above to include media and thumbnails.":
+    "Bản JSON chỉ chứa siêu dữ liệu. Chọn sao lưu toàn bộ ở trên để kèm media và ảnh thu nhỏ.",
+  "Complete library backup": "Sao lưu toàn bộ thư viện",
+  "Save media, captions, channels and publishing history together. ZIP backups are not encrypted. Browser limit: 256 MB of media, 499 files including thumbnails.":
+    "Lưu cùng lúc media, chú thích, kênh và lịch sử đăng. Bản ZIP không được mã hóa. Giới hạn trình duyệt: 256 MB media, 499 tệp gồm ảnh thu nhỏ.",
+  "Preparing complete backup…": "Đang tạo bản sao lưu toàn bộ…",
+  "Complete backup downloaded": "Đã tải bản sao lưu toàn bộ",
+  "Download complete backup": "Tải bản sao lưu toàn bộ",
+  "Restore complete backup": "Khôi phục bản sao lưu toàn bộ",
+  "Checking backup integrity…": "Đang kiểm tra tính toàn vẹn…",
+  "Complete backup restored": "Đã khôi phục toàn bộ bản sao lưu",
+  "Restores verify every media file before saving. Reconnect source folders on this device after restoring.":
+    "Mỗi tệp media đều được kiểm tra trước khi lưu. Sau khi khôi phục, hãy kết nối lại thư mục nguồn trên thiết bị này.",
+
   "Smart Inbox": "Hộp thư nội dung",
   "Inbox sources": "Thư mục nguồn",
   "Connect folder": "Kết nối thư mục",

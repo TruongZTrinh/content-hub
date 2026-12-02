@@ -1,5 +1,6 @@
 "use client";
 import { Carousel } from "../src/carousel";
+import { exportFullBackup, inspectFullBackup } from "../src/backup";
 import { StorageSummary } from "../src/storage-summary";
 import { MediaInspector } from "../src/media-inspector";
 import { MediaStudio } from "../src/media-studio";
@@ -1985,11 +1986,70 @@ export default function ContentHub() {
                 </div>
               </section>
               <section className="card stack">
+                <h2>{t("Complete library backup")}</h2>
+                <p className="muted">
+                  {t(
+                    "Save media, captions, channels and publishing history together. ZIP backups are not encrypted. Browser limit: 256 MB of media, 499 files including thumbnails.",
+                  )}
+                </p>
+                <div className="row wrap">
+                  <button
+                    disabled={busy}
+                    onClick={() =>
+                      action(async () => {
+                        setProgress(t("Preparing complete backup…"));
+                        const archive = await exportFullBackup(latest.current!);
+                        download(
+                          `content-hub-${new Date().toISOString().slice(0, 10)}.zip`,
+                          archive,
+                        );
+                        notify(t("Complete backup downloaded"));
+                      })
+                    }
+                  >
+                    <Download size={16} aria-hidden="true" />
+                    {t("Download complete backup")}
+                  </button>
+                  <label>
+                    {t("Restore complete backup")}
+                    <input
+                      type="file"
+                      name="restore-complete"
+                      accept=".zip,application/zip"
+                      disabled={busy}
+                      onChange={(e) => {
+                        const file = e.currentTarget.files?.[0];
+                        e.currentTarget.value = "";
+                        if (!file) return;
+                        action(async () => {
+                          setProgress(t("Checking backup integrity…"));
+                          const prepared = await inspectFullBackup(file);
+                          const question =
+                            language === "vi"
+                              ? `Thay thư viện bằng ${prepared.library.contents.length} nội dung và ${prepared.mediaCount} tệp? Dữ liệu hiện tại sẽ được thay thế. Tệp cũ được giữ đến khi bạn dọn thủ công. Hãy sao lưu trước.`
+                              : `Replace the library with ${prepared.library.contents.length} content items and ${prepared.mediaCount} media files? Current metadata will be replaced. Old files stay until you clean them manually. Make a backup first.`;
+                          if (!confirm(question)) return;
+                          const restored = await prepared.restore();
+                          latest.current = restored;
+                          setData(restored);
+                          notify(t("Complete backup restored"));
+                        });
+                      }}
+                    />
+                  </label>
+                </div>
+                <p className="muted">
+                  {t(
+                    "Restores verify every media file before saving. Reconnect source folders on this device after restoring.",
+                  )}
+                </p>
+              </section>
+              <section className="card stack">
                 <h2>{t("Your library, your data")}</h2>
                 <StorageSummary t={t} />
                 <p className="muted">
                   {t(
-                    "Metadata backups include captions, channels and publishing tasks. Media files stay in this browser and must be transferred separately.",
+                    "JSON metadata exports exclude media. Choose the complete backup above to include media and thumbnails.",
                   )}
                 </p>
                 <div className="row wrap">
@@ -2045,7 +2105,11 @@ export default function ContentHub() {
                             `Remove ${orphaned.length} unused local files?`,
                           )
                         ) {
-                          await db.assets.bulkDelete(orphaned.map((a) => a.id));
+                          await commitLibrary(latest.current!, async () => {
+                            await db.assets.bulkDelete(
+                              orphaned.map((a) => a.id),
+                            );
+                          });
                           notify("Unused files removed");
                         }
                       })

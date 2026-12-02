@@ -173,3 +173,53 @@ test("legacy metadata without a revision upgrades on first save without losing r
   );
   expect(saved.state.value.channels).toHaveLength(2);
 });
+
+test("a stale cleanup cannot delete media imported by another tab", async ({
+  context,
+}) => {
+  const stale = await context.newPage(),
+    writer = await context.newPage();
+  await stale.goto("/?view=settings");
+  await expect(
+    stale.getByRole("button", { name: "Clean unused files", exact: true }),
+  ).toBeVisible();
+  await writer.goto("/?view=import");
+  const png = Buffer.from(
+    await writer.evaluate(() => {
+      const c = document.createElement("canvas");
+      c.width = 10;
+      c.height = 10;
+      c.getContext("2d")!.fillRect(0, 0, 10, 10);
+      return c.toDataURL("image/png").split(",")[1];
+    }),
+    "base64",
+  );
+  await writer.getByLabel("Choose import files").setInputFiles([
+    { name: "cleanup.png", mimeType: "image/png", buffer: png },
+    {
+      name: "cleanup.txt",
+      mimeType: "text/plain",
+      buffer: Buffer.from("Preserved caption"),
+    },
+  ]);
+  await writer
+    .getByRole("button", { name: "Save selected content", exact: true })
+    .click();
+  await expect
+    .poll(async () => (await snapshot(writer)).state?.value.contents.length)
+    .toBe(1);
+  const saved = await snapshot(writer);
+  expect(saved.assets.length).toBeGreaterThan(0);
+  stale.on("dialog", (d) => d.accept());
+  await stale
+    .getByRole("button", { name: "Clean unused files", exact: true })
+    .click();
+  await expect(
+    stale.getByText(/Your library changed in another tab/).first(),
+  ).toBeVisible();
+  expect(await snapshot(stale)).toEqual(saved);
+  await stale.screenshot({
+    path: "../../docs/screenshots/concurrency-032-cleanup.png",
+    fullPage: true,
+  });
+});
