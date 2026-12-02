@@ -1,5 +1,7 @@
 # Content Hub
 
+Latest local previews (2026-12-02): Android **0.3.1** and web **0.3.2**, with complete media backups and protection against stale-tab writes/cleanup. See [preview files and limits](docs/PREVIEW_2026-12-02.md). Existing APKs and browser origins are preserved; physical-device acceptance and owner signing remain pending.
+
 Latest web-only patch: **0.3.1**, per-photo carousel replacement with atomic Save and safe discard. [Release/preview](docs/RELEASE_WEB_0.3.1.md), [current evidence](docs/VALIDATION_WEB_0.3.1.md). Android/core remain 0.3.0; the existing APK is preserved.
 
 A local content library and manual publishing assistant. Match media and caption files, prepare posts, and track publication separately for each channel.
@@ -21,7 +23,7 @@ Independent TypeScript monorepo with Next.js web and Expo / React Native Android
 Requires Node.js 22.12+ and pnpm 10.23.0. Use the command shim if PowerShell blocks pnpm.ps1.
 
 ```powershell
-cd D:\Workspace\ContentHub
+cd D:\PersonalProjects\ProductivitySuite\ContentHub
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd dev
 ```

@@ -1,0 +1,25 @@
+{
+  "version": "0.3.1",
+  "versionCode": 4,
+  "package": "com.personal.contenthub",
+  "path": "artifacts/android/content-hub-0.3.1-preview-arm64.apk",
+  "bytes": 43827310,
+  "sha256": "9658e4a3fc462f7f7bd669f0f1b205a69f3013c03c9a31fab62fcfe02707d164",
+  "sourceCommit": "0da86c67f3ba198122c268ea9f4141d80e1889ce",
+  "embeddedBundleBytes": 2782724,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "allowBackup": false,
+  "certificateSha256": "fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c",
+  "signing": "existing development certificate; not owner production signing",
+  "backupModuleInDex": true,
+  "generatedBackupSourceMatchesTracked": true,
+  "protectedApkHashesVerified": {
+    "ContentHub/artifacts/android/content-hub-p0-0.3.0-preview-arm64.apk": "10cd2c0e9611717d500dc5ae9d6e2c588bab3fde3050f4473a884a218c2e3080",
+    "AccountHub/artifacts/android/account-hub-0.2.1-preview-arm64.apk": "072506e20012496bb62cd85a61a864eb3d5189603fa88707e58e0335f0407161",
+    "AccountHub/artifacts/android/account-hub-0.2.2-preview-arm64.apk": "e1ac5ead82979483d105b9159df236f2eda215e4730840f3e9b14a488a33f558",
+    "SmartExpense/artifacts/android/smart-expense-0.2.0-preview-arm64.apk": "db7697c8957acdbf266980cd940702020a2ef8aa2e38f97647b93ad982944fb4"
+  },
+  "deviceVerified": false
+}
