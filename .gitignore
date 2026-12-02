@@ -21,3 +21,7 @@ artifacts/
 docs/*-v2-build.log
 docs/format-v2.log
 apps/web/public/ffmpeg/
+
+# Local native build evidence/cache (milestone receipts are tracked explicitly)
+docs/builds/
+**/__pycache__/
