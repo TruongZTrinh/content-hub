@@ -25,3 +25,13 @@ apps/web/public/ffmpeg/
 # Local native build evidence/cache (milestone receipts are tracked explicitly)
 docs/builds/
 **/__pycache__/
+
+# Local QA state and private signing material
+.test-tmp/
+.test-runtime/
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
