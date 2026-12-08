@@ -194,6 +194,8 @@ h3 {
   background: var(--tint);
   border-color: transparent;
   color: var(--accent);
+  /* Theme foreground/background must switch together to retain contrast. */
+  transition: transform 0.16s;
 }
 .category-filter {
   margin-left: auto;
