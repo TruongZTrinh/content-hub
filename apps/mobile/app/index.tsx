@@ -1,6 +1,7 @@
 import { NativeMediaInspector } from "../src/media-inspector";
 import { createNativeBackup, prepareNativeBackup } from "../src/backup";
 import { BottomNav } from "../src/bottom-nav";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { NativeMediaStudio } from "../src/media-studio";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
@@ -11,7 +12,9 @@ import {
   FlatList,
   Image,
   Linking,
+  Pressable,
   ScrollView,
+  StatusBar,
   Text,
   View,
 } from "react-native";
@@ -24,7 +27,7 @@ import * as Crypto from "expo-crypto";
 import * as Haptics from "expo-haptics";
 import * as Notifications from "expo-notifications";
 import * as VideoThumbnails from "expo-video-thumbnails";
-import { useVideoPlayer, VideoView } from "expo-video";
+import { VideoPreview } from "../src/video-preview";
 import {
   classifyChannel,
   contentAssets,
@@ -95,17 +98,6 @@ type Editor =
       name: string;
       text: string;
     };
-function VideoPreview({ uri }: { uri: string }) {
-  const player = useVideoPlayer(uri);
-  return (
-    <VideoView
-      player={player}
-      style={{ width: "100%", height: 260, borderRadius: 16 }}
-      nativeControls
-      fullscreenOptions={{ enable: true }}
-    />
-  );
-}
 const eText = (e: unknown) =>
   e instanceof Error ? e.message : "Please try again.";
 export default function ContentApp() {
@@ -128,11 +120,13 @@ export default function ContentApp() {
   const [selecting, setSelecting] = useState(false),
     [selectedIds, setSelectedIds] = useState<string[]>([]),
     [bulkFolder, setBulkFolder] = useState("");
+  const [filtersOpen, setFiltersOpen] = useState(false);
   useEffect(() => {
     setSelectedIds([]);
     setSelecting(false);
   }, [tab, query]);
   const t = p.t;
+  const libraryList = useRef<FlatList<ContentItem>>(null);
   const editedFiles = useRef<File[]>([]);
   const busyRef = useRef(false);
   const current = useRef<Library | null>(null),
@@ -895,14 +889,47 @@ export default function ContentApp() {
     />
   );
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
-      <View style={{ padding: 20, gap: 15 }}>
-        <Text style={{ color: p.text, fontSize: 27, fontWeight: "800" }}>
-          {t("Content Hub")}
-        </Text>
-        <Text style={{ color: p.muted }}>
-          {t("Your content, ready to publish.")}
-        </Text>
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: p.bg }}
+      edges={["top", "left", "right"]}
+    >
+      <StatusBar
+        barStyle={p.bg === "#111923" ? "light-content" : "dark-content"}
+      />
+      <View style={{ paddingHorizontal: 18, paddingVertical: 12, gap: 8 }}>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+          <Image
+            source={require("../assets/icon.png")}
+            style={{ width: 40, height: 40, borderRadius: 12 }}
+            accessible={false}
+          />
+          <Text
+            style={{
+              color: p.text,
+              fontSize: 23,
+              fontWeight: "800",
+              flex: 1,
+              letterSpacing: -0.6,
+            }}
+          >
+            {t("Content Hub")}
+          </Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t("Settings")}
+            onPress={() => setTab("settings")}
+            style={({ pressed }) => ({
+              minHeight: 48,
+              minWidth: 48,
+              borderRadius: 14,
+              alignItems: "center",
+              justifyContent: "center",
+              opacity: pressed ? 0.65 : 1,
+            })}
+          >
+            <Ionicons name="settings-outline" size={22} color={p.text} />
+          </Pressable>
+        </View>
         {error && (
           <Text accessibilityRole="alert" style={{ color: p.danger }}>
             {error}
@@ -920,6 +947,10 @@ export default function ContentApp() {
           p={p}
           contents={data.contents}
           onClose={() => setStudioOpen(false)}
+          onImport={() => {
+            setStudioOpen(false);
+            setTab("import");
+          }}
           onSave={async (item) => {
             await persist({
               ...current.current!,
@@ -929,36 +960,79 @@ export default function ContentApp() {
           }}
         />
       )}
+      {tab === "library" && (
+        <View
+          style={{
+            flexDirection: "row",
+            gap: 10,
+            paddingHorizontal: 18,
+            paddingBottom: 10,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <Btn p={p} primary onPress={() => setTab("import")}>
+              Import content
+            </Btn>
+          </View>
+          <View style={{ flex: 1 }}>
+            <Btn p={p} onPress={() => setStudioOpen(true)}>
+              Media studio
+            </Btn>
+          </View>
+        </View>
+      )}
       {tab === "library" ? (
         <FlatList
+          ref={libraryList}
           data={filtered}
+          keyboardShouldPersistTaps="handled"
           keyExtractor={(c) => c.id}
           contentContainerStyle={{
-            paddingHorizontal: 20,
-            gap: 18,
+            paddingHorizontal: 18,
+            gap: 14,
             paddingBottom: 120,
           }}
           ListHeaderComponent={
-            <View style={{ gap: 14, marginBottom: 18 }}>
-              <InboxSources
-                library={data}
-                p={p}
-                busy={busy}
-                save={persist}
-                execute={run}
-                pickMedia={pickMediaLibrary}
-                scan={scanSources}
-              />
+            <View style={{ gap: 14, marginBottom: 4 }}>
               <View style={{ gap: 12 }}>
-                <Btn
-                  p={p}
-                  onPress={() => {
-                    setSelecting(!selecting);
-                    setSelectedIds([]);
+                <View
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 8,
                   }}
                 >
-                  {selecting ? "Cancel selection" : "Select items"}
-                </Btn>
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <Text
+                      accessibilityRole="header"
+                      style={{
+                        color: p.text,
+                        fontSize: 24,
+                        fontWeight: "700",
+                        letterSpacing: -0.5,
+                      }}
+                    >
+                      {t("Library")}
+                    </Text>
+                    <Text
+                      accessibilityLiveRegion="polite"
+                      style={{ color: p.muted, fontSize: 13 }}
+                    >
+                      {filtered.length} {t("items shown")}
+                    </Text>
+                  </View>
+                  <Btn
+                    p={p}
+                    disabled={!filtered.length && !selecting}
+                    onPress={() => {
+                      setSelecting(!selecting);
+                      setSelectedIds([]);
+                    }}
+                  >
+                    {selecting ? "Cancel selection" : "Select items"}
+                  </Btn>
+                </View>
                 {selecting && (
                   <>
                     <Btn
@@ -1086,26 +1160,64 @@ export default function ContentApp() {
                   </>
                 )}
               </View>
-              <View style={{ flexDirection: "row", gap: 10 }}>
-                <View style={{ flex: 1 }}>
-                  <Btn p={p} primary onPress={() => setTab("import")}>
-                    Import content
-                  </Btn>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Btn p={p} onPress={() => setStudioOpen(true)}>
-                    Media studio
-                  </Btn>
-                </View>
-              </View>
-              <Field
+              <InboxSources
+                library={data}
                 p={p}
-                label={t("Search library")}
-                value={query}
-                onChangeText={setQuery}
+                busy={busy}
+                save={persist}
+                execute={run}
+                pickMedia={pickMediaLibrary}
+                scan={scanSources}
               />
+              <View
+                style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+              >
+                <View style={{ flex: 1 }}>
+                  <Field
+                    p={p}
+                    label={t("Search library")}
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={t("Search titles or captions")}
+                  />
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={t("Filters")}
+                  accessibilityState={{ expanded: filtersOpen }}
+                  onPress={() => setFiltersOpen(true)}
+                  style={({ pressed }) => ({
+                    width: 48,
+                    minHeight: 48,
+                    marginTop: 25,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: 13,
+                    borderWidth: 1,
+                    borderColor: channel !== "all" ? p.accent : p.border,
+                    backgroundColor: channel !== "all" ? p.tint : p.surface,
+                    opacity: pressed ? 0.7 : 1,
+                  })}
+                >
+                  <Ionicons name="options-outline" size={21} color={p.accent} />
+                  {channel !== "all" && (
+                    <View
+                      style={{
+                        position: "absolute",
+                        right: 7,
+                        top: 7,
+                        width: 6,
+                        height: 6,
+                        borderRadius: 3,
+                        backgroundColor: p.accent,
+                      }}
+                    />
+                  )}
+                </Pressable>
+              </View>
               <Chips
                 p={p}
+                horizontal
                 value={status}
                 onChange={setStatus}
                 items={[
@@ -1118,31 +1230,68 @@ export default function ContentApp() {
                   "archived",
                 ].map((id) => ({
                   id,
-                  label: id,
+                  label: (
+                    {
+                      all: "All",
+                      ready: "Ready",
+                      draft: "Draft",
+                      "missing-caption": "Missing caption",
+                      unclassified: "Unclassified",
+                      published: "Published",
+                      archived: "Archived",
+                    } as Record<string, string>
+                  )[id],
                 }))}
               />
-              <Chips
-                p={p}
-                value={channel}
-                onChange={setChannel}
-                items={[
-                  { id: "all", label: "All channels" },
-                  ...data.channels.map((ch) => ({ id: ch.id, label: ch.name })),
-                ]}
-              />
+              {(channel !== "all" || query !== "" || status !== "all") && (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    setChannel("all");
+                    setStatus("all");
+                    setQuery("");
+                  }}
+                  style={{ minHeight: 48, justifyContent: "center" }}
+                >
+                  <Text style={{ color: p.accent, fontWeight: "600" }}>
+                    {t("Clear filters")}
+                    {channel !== "all"
+                      ? ` · ${data.channels.find((item) => item.id === channel)?.name ?? t("Channels")}`
+                      : ""}
+                  </Text>
+                </Pressable>
+              )}
             </View>
           }
           ListEmptyComponent={
             <Card p={p}>
-              <Heading p={p}>{t("Make room for your next idea")}</Heading>
+              <Heading p={p}>
+                {t(
+                  data.contents.length
+                    ? "No matching content"
+                    : "Make room for your next idea",
+                )}
+              </Heading>
               <Text style={{ color: p.muted }}>
                 {t(
-                  "Import matching videos and captions to build your library.",
+                  data.contents.length
+                    ? "Try another search or clear your filters."
+                    : "Import matching videos and captions to build your library.",
                 )}
               </Text>
-              <Btn primary p={p} onPress={() => setTab("import")}>
-                {t("Import content")}
-              </Btn>
+              {data.contents.length > 0 && (
+                <Btn
+                  primary
+                  p={p}
+                  onPress={() => {
+                    setQuery("");
+                    setStatus("all");
+                    setChannel("all");
+                  }}
+                >
+                  {t("Clear filters")}
+                </Btn>
+              )}
             </Card>
           }
           renderItem={({ item: c }) => (
@@ -1166,12 +1315,17 @@ export default function ContentApp() {
                 <Image
                   source={{ uri: c.thumbnailId }}
                   accessibilityLabel={c.title}
-                  style={{ width: "100%", height: 230, borderRadius: 12 }}
+                  style={{
+                    width: "100%",
+                    aspectRatio: 16 / 9,
+                    borderRadius: 12,
+                  }}
+                  resizeMode="cover"
                 />
               ) : (
                 <View
                   style={{
-                    height: 140,
+                    aspectRatio: 16 / 9,
                     backgroundColor: p.tint,
                     borderRadius: 12,
                     alignItems: "center",
@@ -1183,14 +1337,25 @@ export default function ContentApp() {
                   </Text>
                 </View>
               )}
-              <Heading p={p}>{c.title}</Heading>
+              <Text
+                accessibilityRole="header"
+                numberOfLines={2}
+                style={{
+                  color: p.text,
+                  fontSize: 17,
+                  fontWeight: "700",
+                  lineHeight: 23,
+                }}
+              >
+                {c.title}
+              </Text>
               <Text style={{ color: p.muted }}>
                 {contentAssets(c).length > 1
                   ? `${contentAssets(c).length} photos`
                   : /\.(mp4|mov)$/i.test(c.sourceFileName)
                     ? "Video"
                     : "Photo"}{" "}
-                ? {c.status} ?{" "}
+                · {t(c.status)} ·{" "}
                 {data.tasks
                   .filter(
                     (t) => t.contentId === c.id && t.status !== "cancelled",
@@ -1199,21 +1364,35 @@ export default function ContentApp() {
                     (t) =>
                       data.channels.find((ch) => ch.id === t.channelId)?.name,
                   )
-                  .join(", ") || "Unclassified"}
+                  .join(", ") || t("Unclassified")}
               </Text>
-              <Text style={{ color: p.muted }} numberOfLines={2}>
-                {c.caption}
-              </Text>
-              <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-                <Btn p={p} onPress={() => void copy(c)}>
-                  {t("Copy caption")}
-                </Btn>
-                <Btn p={p} onPress={() => edit(c)}>
-                  {t("Details")}
-                </Btn>
-                <Btn p={p} primary onPress={() => share(c)}>
-                  {t("Copy & share")}
-                </Btn>
+              {c.caption.trim() ? (
+                <Text style={{ color: p.muted }} numberOfLines={2}>
+                  {c.caption}
+                </Text>
+              ) : (
+                <Text style={{ color: p.muted, fontSize: 13 }}>
+                  {t("Missing caption")}
+                </Text>
+              )}
+              <Btn p={p} primary onPress={() => share(c)}>
+                {t("Copy & share")}
+              </Btn>
+              <View style={{ flexDirection: "row", gap: 8 }}>
+                <View style={{ flex: 1 }}>
+                  <Btn
+                    p={p}
+                    disabled={!c.caption.trim()}
+                    onPress={() => void copy(c)}
+                  >
+                    {t("Copy caption")}
+                  </Btn>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Btn p={p} onPress={() => edit(c)}>
+                    {t("Details")}
+                  </Btn>
+                </View>
               </View>
             </Card>
           )}
@@ -1632,8 +1811,42 @@ export default function ContentApp() {
           { id: "settings", label: "Settings", icon: "settings-outline" },
         ]}
         value={tab}
-        onChange={(v) => setTab(v as Tab)}
+        onChange={(v) => {
+          if (v === "library" && tab === "library")
+            libraryList.current?.scrollToOffset({ offset: 0, animated: false });
+          else setTab(v as Tab);
+        }}
       />
+      {filtersOpen && (
+        <Sheet p={p} title="Filters" onClose={() => setFiltersOpen(false)}>
+          <Heading p={p}>{t("Channels")}</Heading>
+          <Chips
+            p={p}
+            value={channel}
+            onChange={setChannel}
+            items={[
+              { id: "all", label: "All channels" },
+              ...data.channels.map((item) => ({
+                id: item.id,
+                label: item.name,
+              })),
+            ]}
+          />
+          <Btn p={p} primary onPress={() => setFiltersOpen(false)}>
+            Show results
+          </Btn>
+          <Btn
+            p={p}
+            onPress={() => {
+              setChannel("all");
+              setStatus("all");
+              setQuery("");
+            }}
+          >
+            Clear filters
+          </Btn>
+        </Sheet>
+      )}
       {editor && (
         <Sheet
           p={p}
@@ -1661,7 +1874,11 @@ export default function ContentApp() {
               ) ? null : isManagedMedia(editor.content.mediaAssetId) &&
                 new File(editor.content.mediaAssetId).exists ? (
                 /\.(mp4|mov)$/i.test(editor.content.sourceFileName) ? (
-                  <VideoPreview uri={editor.content.mediaAssetId} />
+                  <VideoPreview
+                    key={editor.content.mediaAssetId}
+                    uri={editor.content.mediaAssetId}
+                    p={p}
+                  />
                 ) : (
                   <Image
                     source={{ uri: editor.content.mediaAssetId }}

@@ -113,14 +113,22 @@ export function Chips({
   value,
   onChange,
   p,
+  horizontal = false,
 }: {
   items: { id: string; label: string }[];
   value: string;
   onChange: (v: string) => void;
   p: Palette;
+  horizontal?: boolean;
 }) {
-  return (
-    <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+  const choices = (
+    <View
+      style={{
+        flexDirection: "row",
+        flexWrap: horizontal ? "nowrap" : "wrap",
+        gap: 8,
+      }}
+    >
       {items.map((i) => (
         <Pressable
           key={i.id}
@@ -129,11 +137,11 @@ export function Chips({
           onPress={() => onChange(i.id)}
           style={{
             padding: 12,
-            borderRadius: 10,
+            borderRadius: 12,
             backgroundColor: i.id === value ? p.tint : p.surface,
             borderWidth: 1,
             borderColor: i.id === value ? p.accent : p.border,
-            minHeight: 44,
+            minHeight: 48,
           }}
         >
           <Text
@@ -147,6 +155,17 @@ export function Chips({
         </Pressable>
       ))}
     </View>
+  );
+  return horizontal ? (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      keyboardShouldPersistTaps="handled"
+    >
+      {choices}
+    </ScrollView>
+  ) : (
+    choices
   );
 }
 export function Sheet({
@@ -219,10 +238,10 @@ export function Card({ children, p }: { children: ReactNode; p: Palette }) {
     <View
       style={{
         backgroundColor: p.surface,
-        borderRadius: 10,
+        borderRadius: 16,
         borderWidth: 1,
         borderColor: p.border,
-        padding: 18,
+        padding: 16,
         gap: 14,
       }}
     >

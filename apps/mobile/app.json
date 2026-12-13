@@ -8,10 +8,13 @@
     "userInterfaceStyle": "automatic",
     "android": {
       "package": "com.personal.contenthub",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-monochrome.png",
+        "backgroundColor": "#784A92"
+      },
       "allowBackup": false,
-      "blockedPermissions": [
-        "android.permission.RECORD_AUDIO"
-      ],
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
       "versionCode": 4
     },
     "ios": {

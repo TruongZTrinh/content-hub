@@ -82,7 +82,7 @@ class ContentMediaModule(private val context: ReactApplicationContext): ReactCon
         val input = owned(uri)
         require(preset in listOf("remux", "compatible", "compact"))
         require(height in listOf(0, 480, 720, 1080) && start.isFinite() && end.isFinite() && start >= 0 && (end == 0.0 || end > start))
-        val destination = File(input.parentFile, "${UUID.randomUUID()}.mp4")
+        val destination = File(input.parentFile, "ContentHub_${UUID.randomUUID()}.mp4")
         output = destination; pending = promise
         val clipping = MediaItem.ClippingConfiguration.Builder().setStartPositionMs((start * 1000).toLong())
         if (end > 0) clipping.setEndPositionMs((end * 1000).toLong())

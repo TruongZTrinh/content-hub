@@ -17,6 +17,8 @@ interface InboxBridge {
   pickMedia(): Promise<DiscoveredFile[]>;
   takeIncoming(): Promise<DiscoveredFile[]>;
   share(uris: string[]): Promise<void>;
+  openVideo?(uri: string): Promise<void>;
+  saveVideo?(uri: string, name: string): Promise<string | null>;
 }
 export const inboxBridge: InboxBridge | undefined =
   Platform.OS === "android" ? NativeModules.ContentInbox : undefined;

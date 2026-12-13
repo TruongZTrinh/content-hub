@@ -47,16 +47,26 @@ export function BottomNav({
             gap: 4,
             alignItems: "center",
             justifyContent: "center",
-            borderRadius: 10,
-            backgroundColor: value === item.id ? p.tint : "transparent",
+            borderRadius: 12,
             opacity: pressed ? 0.65 : 1,
           })}
         >
-          <Ionicons
-            name={item.icon}
-            size={21}
-            color={value === item.id ? p.accent : p.muted}
-          />
+          <View
+            style={{
+              width: 44,
+              height: 28,
+              borderRadius: 14,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: value === item.id ? p.tint : "transparent",
+            }}
+          >
+            <Ionicons
+              name={item.icon}
+              size={21}
+              color={value === item.id ? p.accent : p.muted}
+            />
+          </View>
           <Text
             style={{
               fontSize: 11,
