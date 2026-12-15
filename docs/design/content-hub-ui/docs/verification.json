@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "check": "TypeScript/TSX parse and transpile (not host typecheck), manifest consistency, unique IDs, style indices, route references, source completeness",
+  "files": 34,
+  "screens": 27,
+  "nodes": 2124,
+  "controls": 368,
+  "images": 48,
+  "nativeRuntimeTested": false
+}

@@ -1,8 +1,89 @@
 import { vietnamese } from "@content/core/localization";
 import { Appearance } from "react-native";
 import * as SecureStore from "expo-secure-store";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 const vi: Record<string, string> = {
+  "Content Library": "Thư viện nội dung",
+  Inbox: "Hộp thư",
+  ASSETS: "TỆP",
+  PACKAGES: "NỘI DUNG",
+  "Search clips, carousels, @channel...": "Tìm clip, bộ ảnh, @kênh...",
+  "No confirmed publications yet.": "Chưa có bài đăng được xác nhận.",
+  "All media": "Tất cả media",
+  "All Media": "Tất cả media",
+  Videos: "Video",
+  Photos: "Ảnh",
+  Carousels: "Bộ ảnh",
+  "Show list": "Hiển thị danh sách",
+  "Show grid": "Hiển thị lưới",
+  History: "Lịch sử",
+  "Settings & accounts": "Cài đặt & tài khoản",
+  "Switch language": "Đổi ngôn ngữ",
+  "Toggle color theme": "Đổi giao diện sáng tối",
+  "Quick MediaTools": "Công cụ media nhanh",
+  "Inbox & Content Status": "Hộp thư đến & trạng thái nội dung",
+  "Next Up to Publish": "Tiếp theo trong hàng đợi",
+  "Queues by Account": "Hàng đợi theo tài khoản",
+  "No Caption": "Thiếu chú thích",
+  "awaiting confirmation": "chờ xác nhận",
+  CONFIRM: "XÁC NHẬN",
+  "Confirm publication": "Xác nhận đăng bài",
+  "Not yet": "Chưa đăng",
+  "Yes, add to history": "Đã đăng, thêm vào lịch sử",
+  "Copy Caption": "Sao chép chú thích",
+  "Share Media": "Chia sẻ nội dung",
+  "Confirm Published": "Xác nhận đã đăng",
+  "Confirm after posting to": "Xác nhận sau khi đăng lên",
+  "Publishing actions": "Thao tác đăng bài",
+  "Quick Account Switcher": "Chuyển tài khoản nhanh",
+  Switcher: "Tài khoản",
+  "Switch accounts in the destination app and verify the active account before posting.":
+    "Chuyển tài khoản trong ứng dụng đích và kiểm tra tài khoản đang dùng trước khi đăng.",
+  "Continue where you left off": "Tiếp tục nội dung bạn đang làm",
+  "Inbox & content status": "Hộp thư đến & trạng thái nội dung",
+  "No caption": "Thiếu chú thích",
+  "Next up to publish": "Tiếp theo trong hàng đợi",
+  queued: "đang chờ",
+  "Ready to share": "Sẵn sàng chia sẻ",
+  "Review queue": "Xem hàng đợi",
+  "Queues by account": "Hàng đợi theo tài khoản",
+  "Quick actions": "Thao tác nhanh",
+  More: "Thêm",
+  "Open Smart Inbox": "Mở Hộp thư đến thông minh",
+  "Your next idea starts here": "Bắt đầu ý tưởng tiếp theo tại đây",
+  "Import a video, photo or caption to start your workspace.":
+    "Nhập video, ảnh hoặc chú thích để bắt đầu không gian làm việc.",
+  Resume: "Tiếp tục",
+  "Edit details": "Sửa chi tiết",
+  Publishing: "Đăng bài",
+  "Creator workspace": "Không gian sáng tạo",
+  "items in your library": "nội dung trong thư viện",
+  "to publish": "chờ đăng",
+  "Ready to create": "Sẵn sàng sáng tạo",
+  "ready items in your library": "nội dung sẵn sàng trong thư viện",
+  "Import media": "Nhập nội dung",
+  "Your workspace": "Không gian của bạn",
+  "Open library": "Mở thư viện",
+  "Awaiting caption": "Chờ chú thích",
+  Unassigned: "Chưa phân loại",
+  "Next up": "Tiếp theo",
+  "Nothing in the queue yet": "Chưa có nội dung trong hàng đợi",
+  "Choose an account from content details to prepare a post.":
+    "Chọn tài khoản trong chi tiết nội dung để chuẩn bị bài đăng.",
+  "Recently updated": "Cập nhật gần đây",
+  "Your recently updated content will appear here.":
+    "Nội dung vừa cập nhật sẽ hiển thị tại đây.",
+  "Quick Actions": "Thao tác nhanh",
+  "Pick up where your next post begins.":
+    "Bắt đầu chuẩn bị bài đăng tiếp theo.",
+  "Add videos, photos or captions": "Thêm video, ảnh hoặc chú thích",
+  "Check your selected Inbox sources":
+    "Kiểm tra các thư mục Hộp thư đến đã chọn",
+  "Cut or re-export a video": "Cắt hoặc xuất lại video",
+  "Review prepared posts": "Xem lại bài đăng đã chuẩn bị",
+  "Scan folders": "Quét thư mục",
+  "Open Media Studio": "Mở Xưởng xử lý video",
+  "View publishing queue": "Mở hàng đợi đăng bài",
   ...vietnamese,
   "Account Hub": "Account Hub",
   "Content Hub": "Content Hub",
@@ -49,6 +130,25 @@ const vi: Record<string, string> = {
   "Save copy": "Lưu bản sao",
   "Back to original": "Về video gốc",
   "Video file": "Tệp video",
+  "Video export": "Video đã xuất",
+  "Processed video": "Video đã xử lý",
+  "Share media": "Chia sẻ nội dung",
+  "Original quality": "Chất lượng gốc",
+  "Smaller file": "Dung lượng nhỏ hơn",
+  "Compatible MP4": "MP4 tương thích",
+  "Preview video": "Xem trước video",
+  "Tap to preview": "Chạm để xem",
+  "View photo": "Xem ảnh",
+  "Video shared. Confirm publication only after posting.":
+    "Đã chia sẻ video. Chỉ xác nhận xuất bản sau khi đăng.",
+  "Save to library": "Lưu vào thư viện",
+  "In library": "Trong thư viện",
+  "Save to device": "Lưu vào thiết bị",
+  "Open with": "Mở bằng",
+  "Choose a folder": "Chọn thư mục",
+  "Choose another app": "Chọn ứng dụng khác",
+  "Send to another app": "Gửi đến ứng dụng khác",
+  "Close file actions": "Đóng thao tác tệp",
   "Open with…": "Mở bằng…",
   "Share video": "Chia sẻ video",
   "Save to device…": "Lưu vào thiết bị…",
@@ -84,6 +184,47 @@ const vi: Record<string, string> = {
   "connected folders": "thư mục đã kết nối",
   "Connect folders or choose media": "Kết nối thư mục hoặc chọn ảnh, video",
   Filters: "Bộ lọc",
+  "Close filters": "Đóng bộ lọc",
+  Advertisement: "Quảng cáo",
+  "Ads & privacy": "Quảng cáo & quyền riêng tư",
+  "Ad privacy choices": "Tùy chọn quyền riêng tư quảng cáo",
+  "Retry ad setup": "Thử tải quảng cáo lại",
+  "Unable to open ad privacy choices. Try again.":
+    "Không thể mở tùy chọn quảng cáo. Vui lòng thử lại.",
+  "Ads connect to Google and may use device and network information. Your videos and captions are not sent to the ad service.":
+    "Quảng cáo kết nối với Google và có thể dùng thông tin thiết bị, mạng. Video và chú thích của bạn không được gửi tới dịch vụ quảng cáo.",
+  "Inbox scanned": "Đã quét hộp thư",
+  "Scanning Inbox folders…": "Đang quét thư mục…",
+  "Dismiss notification": "Đóng thông báo",
+  "Caption tools": "Công cụ chú thích",
+  Schedule: "Lịch đăng",
+  "Target channels": "Kênh đăng",
+  "Date & time": "Ngày & giờ",
+  "Close date picker": "Đóng bộ chọn ngày",
+  "Choose date and time": "Chọn ngày và giờ",
+  "Not scheduled": "Chưa lên lịch",
+  "Remove schedule": "Bỏ lịch đăng",
+  "Select a channel first": "Chọn kênh trước",
+  "Add a channel from Channels to prepare publishing.":
+    "Thêm kênh ở mục Kênh để chuẩn bị đăng bài.",
+  "Queue reminder only. You publish manually.":
+    "Chỉ nhắc lịch. Bạn tự đăng bài.",
+  Today: "Hôm nay",
+  Tomorrow: "Ngày mai",
+  Day: "Ngày",
+  Month: "Tháng",
+  Year: "Năm",
+  "Hour (24h)": "Giờ (24h)",
+  Minute: "Phút",
+  "Set schedule": "Đặt lịch",
+  "Choose a valid date and time.": "Chọn ngày và giờ hợp lệ.",
+  "Choose a future time.": "Chọn thời gian trong tương lai.",
+  "Organization & credits": "Sắp xếp & ghi công",
+  "Publishing & schedule": "Đăng bài & lịch đăng",
+  "File actions": "Thao tác tệp",
+  "Photos & order": "Ảnh & thứ tự",
+  "All channels": "Tất cả kênh",
+  "No channels added": "Chưa thêm kênh nào",
   "Show results": "Xem kết quả",
   "Clear filters": "Xóa bộ lọc",
   "No matching content": "Không tìm thấy nội dung phù hợp",
@@ -91,6 +232,13 @@ const vi: Record<string, string> = {
     "Thử từ khóa khác hoặc xóa bộ lọc.",
   Ready: "Sẵn sàng",
   Draft: "Bản nháp",
+  Prepared: "Đã chuẩn bị",
+  "Edit Package": "Sửa nội dung",
+  Publish: "Đăng bài",
+  "Caption matched": "Đã ghép chú thích",
+  slides: "ảnh",
+  "Cut video": "Cắt video",
+  "Re-export": "Xuất lại",
   "Missing caption": "Thiếu chú thích",
   Unclassified: "Chưa phân loại",
   Published: "Đã đăng",
@@ -179,6 +327,14 @@ const vi: Record<string, string> = {
   "Use a caption template": "Dùng mẫu chú thích",
   "Relink media": "Liên kết lại tệp",
   "Delete content": "Xóa nội dung",
+  "Delete selected": "Xóa mục đã chọn",
+  "Delete from library": "Xóa khỏi thư viện",
+  "Delete from library?": "Xóa khỏi thư viện?",
+  "Deleted from library": "Đã xóa khỏi thư viện",
+  "App copies and publishing history will be deleted. Original files in device folders stay untouched.":
+    "Bản sao trong ứng dụng và lịch sử đăng sẽ bị xóa. Tệp gốc trong thư mục thiết bị vẫn được giữ nguyên.",
+  "Items removed. Some unused files could not be deleted.":
+    "Đã xóa các mục. Không thể dọn một số tệp không còn dùng.",
   "Channel details": "Chi tiết kênh",
   "Channel name": "Tên kênh",
   "Add channel": "Thêm kênh",
@@ -217,22 +373,202 @@ const vi: Record<string, string> = {
   monthly: "hàng tháng",
   yearly: "hàng năm",
 };
+const preparedVi: Record<string, string> = {
+  "Content Package": "Gói nội dung",
+  "Caption Studio": "Trình soạn chú thích",
+  "Local editing · VI / EN": "Chỉnh sửa cục bộ · VI / EN",
+  Vietnamese: "Tiếng Việt",
+  "Import DOCX or Markdown": "Nhập DOCX hoặc Markdown",
+  "Find and replace": "Tìm và thay thế",
+  "Clean spaces": "Dọn khoảng trắng",
+  "Line breaks": "Ngắt dòng",
+  chars: "ký tự",
+  "saved templates": "mẫu đã lưu",
+  "Add template": "Thêm mẫu",
+  "No saved caption templates": "Chưa có mẫu chú thích đã lưu",
+  "Copy text": "Sao chép văn bản",
+  "No tags added": "Chưa có thẻ nào",
+  "Copy all text": "Sao chép toàn bộ văn bản",
+  "Attribution & Targets": "Ghi công và kênh đăng",
+  "Saved on this device": "Đã lưu trên thiết bị này",
+  "Original media. Manage files in Details.":
+    "Tệp phương tiện gốc. Quản lý tệp trong phần Chi tiết.",
+  "Create Content Package": "Tạo gói nội dung",
+  "Content package": "Gói nội dung",
+  "Local text tools · English and Vietnamese":
+    "Công cụ văn bản cục bộ · Tiếng Anh và tiếng Việt",
+  "External AI rewrite & translation not configured. Local tools remain 100% active.":
+    "Chưa thiết lập viết lại và dịch bằng AI. Các công cụ cục bộ vẫn hoạt động.",
+  "Extracted & Saved Collections": "Văn bản trích xuất và bộ sưu tập đã lưu",
+  "Optional AI Text Assist": "Trợ lý văn bản AI (không bắt buộc)",
+  "Copy Text": "Sao chép văn bản",
+  "Apply to Package": "Áp dụng vào gói",
+  "Find & Replace": "Tìm và thay thế",
+  "Clean Spaces": "Dọn khoảng trắng",
+  "Line Breaks": "Ngắt dòng",
+  "Import DOCX/MD": "Nhập DOCX/MD",
+  "Back to Package Editor": "Quay lại trình chỉnh sửa gói",
+  "Edit Package": "Chỉnh sửa gói nội dung",
+  "Open Media Studio": "Mở Xưởng xử lý video",
+  "View all": "Xem tất cả",
+  "Switch language": "Đổi ngôn ngữ",
+  "Toggle color theme": "Đổi giao diện sáng tối",
+  "Open Quick Actions": "Mở thao tác nhanh",
+  "Quick Actions": "Thao tác nhanh",
+  Home: "Trang chủ",
+  Library: "Thư viện",
+  Accounts: "Tài khoản",
+  "Continue where you left off": "Tiếp tục công việc đang làm",
+  "Inbox & Content Status": "Hộp thư và trạng thái",
+  "Next Up to Publish": "Nội dung sắp đăng",
+  "Queues by Account": "Hàng đợi theo tài khoản",
+  "Ready to create": "Sẵn sàng sáng tạo",
+  "No account selected": "Chưa chọn tài khoản",
+  "Pick up where your next post begins.":
+    "Bắt đầu chuẩn bị bài đăng tiếp theo tại đây.",
+  "Add videos, photos or captions": "Thêm video, ảnh hoặc chú thích",
+  "Check your selected Inbox sources":
+    "Kiểm tra các thư mục Hộp thư đến đã chọn",
+  "Cut or re-export a video": "Cắt hoặc xuất lại video",
+  "Review prepared posts": "Xem lại bài đăng đã chuẩn bị",
+  "Scan folders": "Quét thư mục",
+  "View publishing queue": "Mở hàng đợi đăng bài",
+  "Watched folders": "Thư mục đang theo dõi",
+  "Filter media, .docx, @channel...": "Lọc tệp phương tiện, .docx, @kênh...",
+  "All (13)": "Tất cả (13)",
+  "Ready (6)": "Sẵn sàng (6)",
+  "No Caption (3)": "Thiếu chú thích (3)",
+  "Duplicates (2)": "Trùng lặp (2)",
+  "3 Active · 1 Needs Permission": "3 đang hoạt động · 1 cần cấp quyền",
+  "Last manual scan: Today 19:14": "Lần quét thủ công gần nhất: Hôm nay 19:14",
+  "Storage access granted · Local-first":
+    "Đã cấp quyền lưu trữ · Ưu tiên cục bộ",
+  "Android folder access was revoked or drive is unavailable. Original files are untouched.":
+    "Quyền truy cập thư mục Android đã bị thu hồi hoặc ổ đĩa không khả dụng. Tệp gốc vẫn được giữ nguyên.",
+  "Watched Folders": "Thư mục đang theo dõi",
+  "MULTI-ACCOUNT QUEUE": "HÀNG ĐỢI NHIỀU TÀI KHOẢN",
+  "LAST CONFIRMED: @tpt.tech": "XÁC NHẬN GẦN NHẤT: @tpt.tech",
+  "Quick TikTok Switcher": "Chuyển tài khoản TikTok nhanh",
+  "Optional handoff · Manual fallback ready":
+    "Có thể chuyển sang ứng dụng · Sẵn sàng thao tác thủ công",
+  "Configured Watched Folders": "Thư mục theo dõi đã thiết lập",
+  "Appearance & Language": "Giao diện và ngôn ngữ",
+  "Language EN / Tiếng Việt": "Ngôn ngữ: English / Tiếng Việt",
+  "Appearance System / Light / Dark": "Giao diện: Hệ thống / Sáng / Tối",
+  "Storage & Export Destinations": "Lưu trữ và thư mục xuất",
+  "Media Storage & Processing": "Lưu trữ và xử lý phương tiện",
+  "Processing Preferences": "Tùy chọn xử lý",
+  "Prefer lossless · Preserve originals":
+    "Ưu tiên không mất dữ liệu · Giữ tệp gốc",
+  "Privacy & Android Permissions": "Quyền riêng tư và quyền Android",
+  "Automation & Sources": "Tự động hóa và nguồn",
+  "Channel Classification Rules": "Quy tắc phân loại kênh",
+  "Backup & Restoration": "Sao lưu và khôi phục",
+  "Export rules, templates & queues": "Xuất quy tắc, mẫu và hàng đợi",
+  "Publishing Templates": "Mẫu đăng bài",
+  "When → If → Then on-demand flows": "Luồng theo yêu cầu: Khi → Nếu → Thì",
+  "Save Preferences": "Lưu tùy chọn",
+  Change: "Thay đổi",
+  "Import media": "Nhập phương tiện",
+  "Cut video": "Cắt video",
+  "Re-export video": "Xuất lại video",
+  "Create package": "Tạo gói nội dung",
+  Cancel: "Hủy",
+  "Dismiss overlay": "Đóng lớp phủ",
+  Advertisement: "Quảng cáo",
+  "Apply to package": "Áp dụng vào gói",
+  "Awaiting confirmation": "Đang chờ xác nhận",
+  "Caption not added": "Chưa thêm chú thích",
+  "Choose settings for your next export": "Chọn cài đặt cho lần xuất tiếp theo",
+  "Documents are parsed on this device.":
+    "Tài liệu được xử lý ngay trên thiết bị này.",
+  Exporting: "Đang xuất",
+  Exports: "Bản xuất",
+  Find: "Tìm",
+  Hashtags: "Thẻ bắt đầu bằng #",
+  Inbox: "Hộp thư",
+  Media: "Phương tiện",
+  Next: "Tiếp theo",
+  "No publishing tasks in the queue yet.":
+    "Chưa có bài đăng nào trong hàng đợi.",
+  Output: "Đầu ra",
+  "Photo preview": "Xem trước ảnh",
+  Published: "Đã đăng",
+  QUEUED: "ĐANG CHỜ",
+  "Replace all": "Thay thế tất cả",
+  "Replace with": "Thay bằng",
+  Scheduled: "Đã lên lịch",
+  Status: "Trạng thái",
+  Video: "Video",
+  "folders connected": "thư mục đã kết nối",
+  queued: "đang chờ",
+  rules: "quy tắc",
+  slides: "ảnh",
+  templates: "mẫu",
+  "Settings & Accounts": "Cài đặt và tài khoản",
+  "Smart Inbox": "Hộp thư",
+  "No Caption": "Thiếu mô tả",
+  Unclassified: "Chưa gán",
+  "READY TO PUBLISH": "SẴN SÀNG ĐĂNG",
+  "EN / Tiếng Việt": "EN / Tiếng Việt",
+  "Clear Temp Cache (4.8 GB)": "Xóa bộ nhớ đệm (4,8 GB)",
+  "No matching .txt / .docx found": "Không tìm thấy tệp .txt / .docx phù hợp",
+  "Enter text to find.": "Nhập nội dung cần tìm.",
+  "Shared to TikTok. Confirm once posted on @tpt.gaming.":
+    "Đã chia sẻ sang TikTok. Xác nhận sau khi đăng trên @tpt.gaming.",
+  "TikTok does not allow external apps to switch accounts automatically. Verify @tpt.gaming is active in TikTok before tapping Post.":
+    "TikTok không cho phép ứng dụng khác tự chuyển tài khoản. Hãy xác nhận @tpt.gaming đang hoạt động trong TikTok trước khi nhấn Đăng.",
+  "Current confirmed: @tpt.tech. Target: @tpt.cats. If Android Accessibility automation is disabled or TikTok UI differs, manual switching fallback opens TikTok directly.":
+    "Tài khoản đã xác nhận: @tpt.tech. Tài khoản đích: @tpt.cats. Nếu tự động hóa Trợ năng Android bị tắt hoặc giao diện TikTok khác, phương án thủ công sẽ mở TikTok.",
+  "TikTok OK (2200)": "TikTok: tối đa 2.200 ký tự",
+  "YT Title >100": "Tiêu đề YouTube: trên 100 ký tự",
+  "Appearance & Privacy": "Giao diện và quyền riêng tư",
+  "Folders connected": "Thư mục đã kết nối",
+  "Switch TikTok Account": "Chuyển tài khoản TikTok",
+  "Manual Fallback Required (TikTok)": "Cần chuyển thủ công trong TikTok",
+  "MediaTools": "Công cụ phương tiện",
+  "Media studio": "Xưởng phương tiện",
+  "Lossless Cut": "Cắt không mã hóa lại",
+  "Video Re-export": "Xuất lại video",
+  "Compress & Convert": "Nén và chuyển đổi",
+  "Timeline": "Dòng thời gian",
+  "Video & Media Toolkit": "Bộ công cụ video và phương tiện",
+  "Your videos": "Video của bạn",
+  "Quality Presets": "Thiết lập chất lượng",
+  "Smaller 720p": "Dung lượng nhỏ hơn 720p",
+  "Compatible MP4": "MP4 tương thích",
+  "Prepare Package": "Chuẩn bị gói",
+  "Processing": "Đang xử lý",
+  "Export Cut": "Xuất video đã cắt",
+  "Save to library": "Lưu vào thư viện",
+  "Start Compression": "Bắt đầu nén",
+  "The native processor validates trim points. Lossless stream copy may adjust cut points to source keyframes.": "Bộ xử lý trên thiết bị kiểm tra điểm cắt. Sao chép luồng không mã hóa lại có thể điều chỉnh điểm cắt theo keyframe nguồn.",
+  "Uses the device's supported H.264/AAC processing settings. Output size and duration depend on the source and device.": "Sử dụng thiết lập xử lý H.264/AAC được thiết bị hỗ trợ. Kích thước và thời lượng đầu ra tùy thuộc nguồn và thiết bị.",
+};
 export function useDevicePreferences(namespace: string) {
   const [theme, setThemeState] = useState("system"),
     [language, setLanguageState] = useState("en");
+  const userChangedTheme = useRef(false);
+  const userChangedLanguage = useRef(false);
+  const pendingSave = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
     let active = true;
     SecureStore.getItemAsync(namespace + ".preferences")
       .then((raw) => {
         if (!active || !raw) return;
         const v = JSON.parse(raw);
-        if (["system", "light", "dark"].includes(v.theme)) {
+        if (
+          !userChangedTheme.current &&
+          ["system", "light", "dark"].includes(v.theme)
+        ) {
           setThemeState(v.theme);
           Appearance.setColorScheme(
             v.theme === "system" ? "unspecified" : v.theme,
           );
         }
-        if (["en", "vi"].includes(v.language)) setLanguageState(v.language);
+        if (!userChangedLanguage.current && ["en", "vi"].includes(v.language)) {
+          setLanguageState(v.language);
+        }
       })
       .catch(() => {});
     return () => {
@@ -240,13 +576,15 @@ export function useDevicePreferences(namespace: string) {
     };
   }, [namespace]);
   function save(nextTheme: string, nextLanguage: string) {
-    void SecureStore.setItemAsync(
-      namespace + ".preferences",
-      JSON.stringify({ theme: nextTheme, language: nextLanguage }),
-    );
+    const value = JSON.stringify({ theme: nextTheme, language: nextLanguage });
+    pendingSave.current = pendingSave.current
+      .catch(() => {})
+      .then(() => SecureStore.setItemAsync(namespace + ".preferences", value))
+      .catch(() => {});
   }
   function setTheme(value: string) {
     if (!["system", "light", "dark"].includes(value)) return;
+    userChangedTheme.current = true;
     setThemeState(value);
     Appearance.setColorScheme(
       value === "system" ? "unspecified" : (value as "light" | "dark"),
@@ -255,6 +593,7 @@ export function useDevicePreferences(namespace: string) {
   }
   function setLanguage(value: string) {
     if (!["en", "vi"].includes(value)) return;
+    userChangedLanguage.current = true;
     setLanguageState(value);
     save(theme, value);
   }
@@ -263,6 +602,6 @@ export function useDevicePreferences(namespace: string) {
     setTheme,
     language,
     setLanguage,
-    t: (s: string) => (language === "vi" ? (vi[s] ?? s) : s),
+    t: (s: string) => (language === "vi" ? (preparedVi[s] ?? vi[s] ?? s) : s),
   };
 }

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Alert,
+  AccessibilityInfo,
+  findNodeHandle,
   Image,
   KeyboardAvoidingView,
   Modal,
@@ -9,8 +11,12 @@ import {
   ScrollView,
   Text,
   View,
+  ActivityIndicator,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { File } from "expo-file-system";
 import * as Crypto from "expo-crypto";
@@ -28,7 +34,17 @@ import {
 import { Btn, Chips, Field, type Palette } from "./ui";
 import { studioStyles } from "./studio-styles";
 import { VideoPreview } from "./video-preview";
+import { VideoFileSheet } from "./video-file-sheet";
+import { AppToast, useAppToast } from "./app-toast";
+import { exportLabels, videoTitle } from "./processed-video";
+import { saveVideoThumbnail } from "./video-thumbnail";
 import { isManagedMedia } from "./managed-media";
+import {
+  ContentHubScreen,
+  type Intent,
+  type NodeBinding,
+} from "./content-hub-ui";
+import { expoAdapters } from "./content-hub-ui/expoAdapters";
 import {
   canOpenVideo,
   canSaveVideo,
@@ -53,14 +69,23 @@ export function NativeMediaStudio({
   onSave,
   onClose,
   onImport,
+  screen: initialScreen = "MediaTools",
+  initialContentId,
+  onScreenChange,
+  onOpenPackage,
   p,
 }: {
   contents: ContentItem[];
-  onSave: (content: ContentItem) => Promise<void>;
+  onSave: (content: ContentItem) => Promise<ContentItem | void>;
   onClose: () => void;
   onImport: () => void;
+  screen?: "MediaTools" | "LosslessVideoEditor" | "VideoReexport" | "CompressConvert";
+  initialContentId?: string;
+  onScreenChange?: (screen: "MediaTools" | "LosslessVideoEditor" | "VideoReexport" | "CompressConvert") => void;
+  onOpenPackage?: (content: ContentItem) => void;
   p: Palette;
 }) {
+  const [screen, setScreen] = useState(initialScreen);
   const videos = contents.filter((content) =>
     content.sourceFileName.toLowerCase().endsWith(".mp4"),
   );
@@ -68,13 +93,23 @@ export function NativeMediaStudio({
     [endText, setEndText] = useState("");
   const [showEdits, setShowEdits] = useState(false);
   const [showVideos, setShowVideos] = useState(false);
+  const [timelineWidth, setTimelineWidth] = useState(1);
+  const timelineEndHandle = useRef(false);
   const scroll = useRef<ScrollView>(null);
   const s = studioStyles(p);
   const [saving, setSaving] = useState("");
   const savingJob = useRef("");
   const fileActionBusy = useRef(false);
   const [fileAction, setFileAction] = useState("");
-  const [fileNotice, setFileNotice] = useState("");
+  const { toast, showToast, dismissToast } = useAppToast();
+  const insets = useSafeAreaInsets();
+  const [footerHeight, setFooterHeight] = useState(72);
+  const [fileSheet, setFileSheet] = useState<{
+    uri: string;
+    title: string;
+  } | null>(null);
+  const fileButtons = useRef(new Map<string, View>());
+  const returnFocus = useRef<number | null>(null);
   const [options, setOptions] = useState<ProcessingOptions>(
       processingSchema.parse({ preset: "remux" }),
     ),
@@ -86,6 +121,10 @@ export function NativeMediaStudio({
     discarded = useRef(new Set<string>());
   const [previewOutput, setPreviewOutput] = useState("");
   const source = videos.find((content) => content.id === selected);
+  useEffect(() => {
+    if (initialContentId && videos.some((video) => video.id === initialContentId))
+      setSelected(initialContentId);
+  }, [initialContentId, contents]);
   const goals = [
     {
       id: "compact",
@@ -185,21 +224,26 @@ export function NativeMediaStudio({
     if (!job.output || job.saved || savingJob.current) return;
     savingJob.current = job.id;
     setSaving(job.id);
+    let thumbnailId = "";
     try {
+      try {
+        thumbnailId = await saveVideoThumbnail(job.output);
+      } catch {}
       const at = new Date().toISOString();
       const content = contentSchema.parse({
         ...job.source,
         id: Crypto.randomUUID(),
-        title: `${job.source.title} (${job.options.preset})`,
+        title: `${videoTitle(job.source.title).slice(0, 170)} (${exportLabels[job.options.preset]})`,
         sourceFileName: exportedVideoName(
-          `${job.source.title}-${job.options.preset}`,
+          `${videoTitle(job.source.title)}-${exportLabels[job.options.preset]}`,
         ),
         assets: [],
         discoveryKey: "",
         mediaAssetId: job.output,
-        thumbnailId: "",
+        thumbnailId,
+        classificationReason: `Media studio: ${job.options.preset}`,
         hash: "",
-        status: "draft",
+        status: job.source.caption.trim() ? "ready" : "draft",
         createdAt: at,
         updatedAt: at,
         version: 1,
@@ -209,11 +253,19 @@ export function NativeMediaStudio({
           : Math.max(0, job.source.duration - job.options.start),
       });
       await onSave(content);
+      showToast("In library");
       discarded.current.delete(job.output);
       setJobs((rows) =>
         rows.map((j) => (j.id === job.id ? { ...j, saved: true } : j)),
       );
+      return content;
     } catch (e) {
+      if (thumbnailId) {
+        try {
+          const image = new File(thumbnailId);
+          if (image.exists) image.delete();
+        } catch {}
+      }
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       savingJob.current = "";
@@ -228,35 +280,30 @@ export function NativeMediaStudio({
     if (fileActionBusy.current) return;
     fileActionBusy.current = true;
     setFileAction(uri);
-    setFileNotice("");
+    dismissToast();
     setError("");
     try {
       if (action === "open") await openVideoFile(uri);
-      else if (await saveVideoFile(uri, title))
-        setFileNotice(p.t("Saved to device"));
+      else if (await saveVideoFile(uri, title)) showToast("Saved to device");
     } catch (e) {
-      setError(p.t(e instanceof Error ? e.message : "Please try again."));
+      showToast(e instanceof Error ? e.message : "Please try again.", "error");
     } finally {
       fileActionBusy.current = false;
       setFileAction("");
     }
   }
   function fileMenu(uri: string, title: string) {
-    Alert.alert(p.t("Video file"), title, [
-      {
-        text: p.t(canOpenVideo() ? "Open with…" : "Share video"),
-        onPress: () => void fileActions(uri, title, "open"),
-      },
-      ...(canSaveVideo()
-        ? [
-            {
-              text: p.t("Save to device…"),
-              onPress: () => void fileActions(uri, title, "save"),
-            },
-          ]
-        : []),
-      { text: p.t("Cancel"), style: "cancel" },
-    ]);
+    if (fileActionBusy.current) return;
+    const button = fileButtons.current.get(uri);
+    returnFocus.current = button ? findNodeHandle(button) : null;
+    setFileSheet({ uri, title });
+  }
+  function dismissFileSheet() {
+    setFileSheet(null);
+    requestAnimationFrame(() => {
+      if (returnFocus.current)
+        AccessibilityInfo.setAccessibilityFocus(returnFocus.current);
+    });
   }
   const previewJob = jobs.find((job) => job.id === previewOutput && job.output);
   const pendingSave = [...jobs]
@@ -295,10 +342,107 @@ export function NativeMediaStudio({
     ]);
     setShowEdits(false);
   };
+  const nav = (next: typeof screen) => {
+    setScreen(next);
+    onScreenChange?.(next);
+    setError("");
+  };
+  const uiText = (value: string, style?: object) => (
+    <Text style={[{ color: p.text }, style]}>{p.t(value)}</Text>
+  );
+  const button = (label: string, action: () => void, disabled = false, primary = false) => (
+    <Pressable accessibilityRole="button" accessibilityLabel={p.t(label)} accessibilityState={{ disabled }} disabled={disabled} onPress={action} style={({ pressed }) => ({ minHeight: 50, paddingHorizontal: 16, borderRadius: 16, alignItems: "center", justifyContent: "center", flexDirection: "row", gap: 8, backgroundColor: primary ? p.accent : p.surfaceLow, opacity: disabled ? 0.45 : pressed ? 0.75 : 1 })}>
+      {uiText(label, { color: primary ? p.onAccent : p.text, fontWeight: "700" })}
+    </Pressable>
+  );
+  const meta = jobs.filter((job) => job.state === "queued" || job.state === "running");
+  const screenNames = {
+    MediaTools: "MediaTools",
+    LosslessVideoEditor: "Lossless Cut",
+    VideoReexport: "Video Re-export",
+    CompressConvert: "Compress & Convert",
+  } as const;
+  const mainBinding = {
+    render: () => (
+      <ScrollView style={{ flex: 1, backgroundColor: p.bg }} contentContainerStyle={{ padding: 16, gap: 16, paddingBottom: 28 }} keyboardShouldPersistTaps="handled">
+        {!nativeMediaAvailable && <Text accessibilityRole="alert" style={{ color: p.danger }}>{p.t("Video processing requires the updated Android development build. iOS processing is not available.")}</Text>}
+        {screen === "MediaTools" ? (
+          <>
+            {meta.length > 0 && <View style={{ padding: 14, borderRadius: 18, backgroundColor: p.surface, gap: 8 }}><Text style={{ color: p.text, fontSize: 17, fontWeight: "700" }}>{p.t("Processing")}</Text>{meta.map((job) => <View key={job.id} style={{ gap: 4 }}><Text numberOfLines={1} style={{ color: p.text }}>{job.source.title}</Text><Text style={{ color: p.muted }}>{p.t(job.state === "running" ? "Exporting" : "Queued")} · {Math.round(job.progress * 100)}%</Text></View>)}</View>}
+            <Text style={{ color: p.text, fontSize: 17, fontWeight: "700" }}>{p.t("Video & Media Toolkit")}</Text>
+            {([ ["LosslessVideoEditor", "Lossless Cut", "Trim a video and preserve its original quality when the source allows it"], ["VideoReexport", "Video Re-export", "Create an MP4 copy with a supported resolution preset"], ["CompressConvert", "Compress & Convert", "Create a smaller or compatible MP4 copy"] ] as const).map(([target, title, subtitle]) => <Pressable key={target} accessibilityRole="button" onPress={() => nav(target)} style={{ minHeight: 82, padding: 16, borderRadius: 18, backgroundColor: p.surface, flexDirection: "row", alignItems: "center", gap: 14 }}><View style={{ width: 42, height: 42, borderRadius: 14, backgroundColor: p.surfaceLow, alignItems: "center", justifyContent: "center" }}><Ionicons name={target === "LosslessVideoEditor" ? "cut-outline" : target === "VideoReexport" ? "options-outline" : "contract-outline"} size={21} color={p.accent}/></View><View style={{ flex: 1, gap: 4 }}>{uiText(title, { fontWeight: "700" })}{uiText(subtitle, { color: p.muted, fontSize: 12 })}</View><Ionicons name="chevron-forward" size={18} color={p.muted}/></Pressable>)}
+            <View style={{ padding: 14, borderRadius: 18, backgroundColor: p.surface, gap: 12 }}><Text style={{ color: p.text, fontWeight: "700" }}>{p.t("Your videos")}</Text>{videos.length ? videos.slice(0, 6).map((video) => <Pressable key={video.id} accessibilityRole="button" onPress={() => { setSelected(video.id); nav("LosslessVideoEditor"); }} style={{ minHeight: 50, flexDirection: "row", alignItems: "center", gap: 10 }}><Ionicons name="videocam-outline" color={p.accent} size={19}/><Text numberOfLines={1} style={{ flex: 1, color: p.text }}>{video.title}</Text><Text style={{ color: p.muted }}>{video.duration ? `${Math.round(video.duration)}s` : ""}</Text></Pressable>) : <View style={{ gap: 10 }}>{uiText("Your library has no MP4 videos yet", { color: p.muted })}{button("Import content", () => close(onImport), false, true)}</View>}</View>
+          </>
+        ) : (
+          <>
+            <Pressable accessibilityRole="button" onPress={() => setShowVideos((v) => !v)} style={{ minHeight: 50, paddingHorizontal: 12, borderRadius: 14, backgroundColor: p.surface, flexDirection: "row", alignItems: "center", gap: 10 }}><Ionicons name="videocam-outline" color={p.accent} size={19}/><Text numberOfLines={1} style={{ flex: 1, color: p.text }}>{source?.title ?? p.t("Choose a video")}</Text><Ionicons name="chevron-down" color={p.muted} size={18}/></Pressable>
+            {(showVideos || !source) && <View style={{ padding: 10, borderRadius: 16, backgroundColor: p.surface, gap: 6 }}>{videos.map((video) => <Pressable key={video.id} accessibilityRole="button" onPress={() => { setSelected(video.id); setPreviewOutput(""); setShowVideos(false); setStartText("0"); setEndText(""); }} style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10 }}><Text numberOfLines={1} style={{ color: p.text, flex: 1 }}>{video.title}</Text>{selected === video.id && <Ionicons name="checkmark-circle" color={p.accent} size={20}/>}</Pressable>)}</View>}
+            {source && <VideoPreview key={previewJob?.output ?? source.mediaAssetId} uri={previewJob?.output ?? source.mediaAssetId} p={p}/>}
+            {screen === "LosslessVideoEditor" && source && <View style={{ padding: 14, borderRadius: 18, backgroundColor: p.surface, gap: 14 }}>
+              <View style={{ flexDirection: "row", justifyContent: "space-between" }}>{uiText("Timeline", { fontWeight: "700" })}{uiText(source.duration ? `${Math.round(source.duration)} sec` : "Duration unavailable", { color: p.muted })}</View>
+              <View onLayout={(event) => setTimelineWidth(Math.max(1, event.nativeEvent.layout.width))} onStartShouldSetResponder={() => Boolean(source.duration)} onMoveShouldSetResponder={() => Boolean(source.duration)} onResponderGrant={(event) => { const x = event.nativeEvent.locationX; const startX = Number(startText || 0) / Math.max(1, source.duration) * timelineWidth; const endX = Number(endText || source.duration) / Math.max(1, source.duration) * timelineWidth; timelineEndHandle.current = Math.abs(x - endX) < Math.abs(x - startX); const seconds = Math.max(0, Math.min(source.duration, x / timelineWidth * source.duration)); timelineEndHandle.current ? setEndText(String(seconds.toFixed(2))) : setStartText(String(seconds.toFixed(2))); }} onResponderMove={(event) => { const seconds = Math.max(0, Math.min(source.duration, event.nativeEvent.locationX / timelineWidth * source.duration)); if (timelineEndHandle.current) setEndText(String(seconds.toFixed(2))); else setStartText(String(seconds.toFixed(2))); }} style={{ height: 54, borderRadius: 12, backgroundColor: p.surfaceLow, justifyContent: "center", paddingHorizontal: 8 }}><View style={{ height: 27, borderRadius: 7, backgroundColor: p.accent, opacity: 0.8 }}/><View pointerEvents="none" style={{ position: "absolute", left: `${Math.min(94, Math.max(3, (Number(startText || 0) / Math.max(1, source.duration)) * 100))}%`, top: 6, width: 8, height: 42, borderRadius: 4, backgroundColor: p.text }}/><View pointerEvents="none" style={{ position: "absolute", left: `${Math.min(94, Math.max(3, (Number(endText || source.duration) / Math.max(1, source.duration)) * 100))}%`, top: 6, width: 8, height: 42, borderRadius: 4, backgroundColor: p.text }}/></View>
+              <View style={{ flexDirection: "row", gap: 10 }}><View style={{ flex: 1 }}><Field p={p} label="Start at (seconds)" keyboardType="decimal-pad" value={startText} onChangeText={setStartText}/></View><View style={{ flex: 1 }}><Field p={p} label="End at (seconds, optional)" keyboardType="decimal-pad" value={endText} placeholder={p.t("End of video")} onChangeText={setEndText}/></View></View>
+              <Text style={{ color: p.muted, fontSize: 12 }}>{p.t("The native processor validates trim points. Lossless stream copy may adjust cut points to source keyframes.")}</Text>
+            </View>}
+            {screen !== "LosslessVideoEditor" && source && <View style={{ padding: 14, borderRadius: 18, backgroundColor: p.surface, gap: 12 }}><Text style={{ color: p.text, fontWeight: "700" }}>{p.t(screen === "VideoReexport" ? "Quality Presets" : "Output")}</Text><View style={{ flexDirection: "row", gap: 8 }}>{(["compatible", "compact"] as const).map((preset) => <Pressable key={preset} accessibilityRole="radio" accessibilityState={{ checked: options.preset === preset }} onPress={() => setOptions(processingSchema.parse({ ...options, preset, height: preset === "compact" ? "720" : "original" }))} style={{ flex: 1, minHeight: 58, borderRadius: 14, padding: 10, backgroundColor: options.preset === preset ? p.accent : p.surfaceLow, alignItems: "center", justifyContent: "center" }}><Text style={{ color: options.preset === preset ? p.onAccent : p.text, fontWeight: "700" }}>{p.t(preset === "compact" ? "Smaller 720p" : "Compatible MP4")}</Text></Pressable>)}</View><Text style={{ color: p.muted }}>{p.t("Uses the device's supported H.264/AAC processing settings. Output size and duration depend on the source and device.")}</Text></View>}
+            {source && <View style={{ flexDirection: "row", justifyContent: "space-between", gap: 8 }}><Pressable accessibilityRole="switch" accessibilityState={{ checked: !options.mute }} onPress={() => setOptions({ ...options, mute: !options.mute })} style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 }}><Ionicons name={options.mute ? "volume-mute-outline" : "volume-medium-outline"} size={20} color={p.accent}/><Text style={{ color: p.text }}>{p.t(options.mute ? "Muted" : "Audio on")}</Text></Pressable><Pressable onPress={() => setShowEdits((v) => !v)} style={{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 8 }}><Ionicons name="cut-outline" size={19} color={p.accent}/><Text style={{ color: p.text }}>{p.t("Trim & resolution")}</Text></Pressable></View>}
+            {showEdits && screen !== "LosslessVideoEditor" && source && <View style={{ flexDirection: "row", gap: 10, padding: 12, borderRadius: 16, backgroundColor: p.surface }}><View style={{ flex: 1 }}><Field p={p} label="Start at (seconds)" keyboardType="decimal-pad" value={startText} onChangeText={setStartText}/></View><View style={{ flex: 1 }}><Field p={p} label="End at (seconds, optional)" keyboardType="decimal-pad" value={endText} placeholder={p.t("End of video")} onChangeText={setEndText}/></View></View>}
+          </>
+        )}
+        {error !== "" && <Text accessibilityRole="alert" style={{ color: p.danger }}>{error}</Text>}
+        {jobs.filter((job) => job.output || job.state === "failed").map((job) => <View key={job.id} style={{ padding: 14, borderRadius: 16, backgroundColor: p.surface, gap: 8 }}><Text style={{ color: job.state === "failed" ? p.danger : p.accent, fontWeight: "700" }}>{p.t(job.saved ? "In library" : job.state === "failed" ? "Export failed" : "Ready to save")}</Text><Text numberOfLines={1} style={{ color: p.text }}>{job.source.title}</Text><View style={{ flexDirection: "row", gap: 8 }}>{job.output && button("Save to library", () => void save(job), !!saving, true)}{job.output && button("Prepare package", async () => { const item = await save(job); if (item) onOpenPackage?.(item); }, !!saving)}{job.output && button("Open or save video", () => fileMenu(job.output!, job.source.title))}</View>{job.error && <Text style={{ color: p.danger }}>{job.error}</Text>}</View>)}
+      </ScrollView>
+    ),
+  };
+  const actionIds = screen === "MediaTools"
+    ? ["MediaTools/theme-toggle", "MediaTools/header.1.1"]
+    : screen === "LosslessVideoEditor"
+      ? ["LosslessVideoEditor/header.1.1", "LosslessVideoEditor/header.2.1", "LosslessVideoEditor/theme-toggle", "LosslessVideoEditor/footer.1", "LosslessVideoEditor/open-export-sheet"]
+      : screen === "VideoReexport"
+        ? ["VideoReexport/header.1.1", "VideoReexport/theme-toggle", "VideoReexport/footer.1", "VideoReexport/footer.2", "VideoReexport/main.2.2.1", "VideoReexport/main.2.2.2"]
+        : ["CompressConvert/header.1.1", "CompressConvert/theme-toggle", "CompressConvert/footer.1", "CompressConvert/main.2.2.1", "CompressConvert/main.2.2.2"];
+  const bindings: Record<string, NodeBinding> = {
+    [`${screen}/main`]: mainBinding,
+    [`${screen}/header.1.2.1`]: { text: p.t(screenNames[screen]) },
+    ...(screen === "LosslessVideoEditor" ? { "LosslessVideoEditor/footer": { render: () => <View style={{ flexDirection: "row", gap: 10, padding: 14, backgroundColor: p.bg }}>{button("Save to library", () => pendingSave && void save(pendingSave), !!saving || !pendingSave)}{button(pendingSave ? "Prepare Package" : "Export Cut", () => pendingSave ? void save(pendingSave).then((item) => item && onOpenPackage?.(item)) : enqueue(), !pendingSave && !ready || !!saving, true)}</View> } } : {}),
+    ...(screen === "VideoReexport" ? { "VideoReexport/footer": { render: () => <View style={{ flexDirection: "row", gap: 10, padding: 14, backgroundColor: p.bg }}>{pendingSave ? button("Save to library", () => void save(pendingSave), !!saving) : null}{button(pendingSave ? "Prepare Package" : "Export video", () => pendingSave ? void save(pendingSave).then((item) => item && onOpenPackage?.(item)) : enqueue(), !pendingSave && !ready || !!saving, true)}</View> } } : {}),
+    ...(screen === "CompressConvert" ? { "CompressConvert/footer.1": { label: p.t(pendingSave ? "Save to library" : "Start Compression"), disabled: !pendingSave && !ready } } : {}),
+  };
+  const legacyToast = toast;
+  const legacyFileSheet = fileSheet;
+  const legacyToastMessage = legacyToast?.message ?? "";
+  const legacyToastKind = legacyToast?.kind ?? "success";
+  const legacyFileUri = legacyFileSheet?.uri ?? "";
+  const legacyFileTitle = legacyFileSheet?.title ?? "";
   return (
-    <Modal onRequestClose={() => close()} animationType="none">
+    <Modal visible animationType="none" onRequestClose={() => screen === "MediaTools" ? close() : nav("MediaTools")}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }} edges={["top", "bottom"]}>
+        <ContentHubScreen screen={screen} mode="connected" theme={p.dark ? "dark" : "light"} translate={p.t} bindings={bindings} enabledActions={new Set(actionIds)} onThemeChange={(theme) => p.setTheme(theme)} onNavigate={(target) => target === "MediaTools" ? nav("MediaTools") : target === "HomeWorkspace" ? close() : undefined} onIntent={(intent: Intent) => {
+          if (intent.id.endsWith("theme-toggle")) p.setTheme(p.dark ? "light" : "dark");
+          else if (intent.target === "MediaTools" || intent.id.endsWith("header.1.1")) nav("MediaTools");
+          else if (intent.target === "HomeWorkspace") close();
+          else if (intent.id === "LosslessVideoEditor/header.2.1") nav("VideoReexport");
+          else if (intent.id === "LosslessVideoEditor/open-export-sheet" || intent.id === "VideoReexport/footer.1" || intent.id === "CompressConvert/footer.1") pendingSave ? void save(pendingSave) : enqueue();
+          else if (intent.id === "VideoReexport/footer.2") pendingSave && void save(pendingSave).then((item) => item && onOpenPackage?.(item));
+          else if (intent.id === "VideoReexport/main.2.2.1") setOptions(processingSchema.parse({ ...options, preset: "compatible", height: "original" }));
+          else if (intent.id === "VideoReexport/main.2.2.2") setOptions(processingSchema.parse({ ...options, preset: "compact", height: "720" }));
+          else if (intent.id === "CompressConvert/main.2.2.1") setOptions(processingSchema.parse({ ...options, preset: "compact" }));
+          else if (intent.id === "CompressConvert/main.2.2.2") setOptions(processingSchema.parse({ ...options, preset: "compatible" }));
+        }} insets={{ top: 0, bottom: insets.bottom }} adapters={expoAdapters}/>
+        {toast && <AppToast p={p} message={toast.message} kind={toast.kind} bottom={insets.bottom + 12} onDismiss={dismissToast}/>}
+        {fileSheet && <VideoFileSheet title={fileSheet.title} canSave={canSaveVideo()} canOpen={canOpenVideo()} p={p} onClose={dismissFileSheet} onAction={(action) => { const { uri, title } = fileSheet; setFileSheet(null); void fileActions(uri, title, action); }}/>}
+      </SafeAreaView>
+    </Modal>
+  );
+  return (
+    <Modal
+      onRequestClose={() => (fileSheet ? dismissFileSheet() : close())}
+      animationType="none"
+    >
       <SafeAreaView style={s.safe}>
         <KeyboardAvoidingView
+          accessibilityElementsHidden={!!fileSheet}
+          importantForAccessibility={fileSheet ? "no-hide-descendants" : "auto"}
           style={s.fill}
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
@@ -579,14 +723,6 @@ export function NativeMediaStudio({
                 {error}
               </Text>
             )}
-            {fileNotice !== "" && (
-              <Text
-                accessibilityLiveRegion="polite"
-                style={[s.link, { color: success }]}
-              >
-                {fileNotice}
-              </Text>
-            )}
             {jobs.length > 0 && (
               <View style={s.exports}>
                 <Text accessibilityRole="header" style={s.section}>
@@ -605,7 +741,7 @@ export function NativeMediaStudio({
                         ? success
                         : p.accent;
                   const label = job.saved
-                    ? "Saved"
+                    ? "In library"
                     : (
                         {
                           complete: "Ready to save",
@@ -687,6 +823,11 @@ export function NativeMediaStudio({
                         )}
                         {job.output && (
                           <Pressable
+                            ref={(node) => {
+                              if (node)
+                                fileButtons.current.set(job.output!, node);
+                              else fileButtons.current.delete(job.output!);
+                            }}
                             accessibilityRole="button"
                             accessibilityLabel={p.t("Open or save video")}
                             disabled={!!fileAction}
@@ -707,7 +848,7 @@ export function NativeMediaStudio({
                           pendingSave?.id !== job.id && (
                             <Pressable
                               accessibilityRole="button"
-                              accessibilityLabel={p.t("Save copy to library")}
+                              accessibilityLabel={p.t("Save to library")}
                               disabled={!!saving}
                               onPress={() => void save(job)}
                               style={[s.saveButton, !!saving && s.pressed]}
@@ -791,7 +932,12 @@ export function NativeMediaStudio({
             )}
           </ScrollView>
           {source && (
-            <View style={s.footer}>
+            <View
+              style={s.footer}
+              onLayout={(event) =>
+                setFooterHeight(event.nativeEvent.layout.height)
+              }
+            >
               <View style={s.fill}>
                 <Text style={s.footerTitle}>
                   {p.t(
@@ -811,7 +957,7 @@ export function NativeMediaStudio({
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={p.t(
-                  pendingSave ? "Save copy to library" : "Process video",
+                  pendingSave ? "Save to library" : "Process video",
                 )}
                 accessibilityState={{
                   disabled: pendingSave ? !!saving : !ready,
@@ -835,7 +981,7 @@ export function NativeMediaStudio({
                     saving
                       ? "Saving…"
                       : pendingSave
-                        ? "Save copy"
+                        ? "Save to library"
                         : "Export video",
                   )}
                 </Text>
@@ -843,6 +989,30 @@ export function NativeMediaStudio({
             </View>
           )}
         </KeyboardAvoidingView>
+        {legacyToast && !legacyFileSheet && (
+          <AppToast
+            p={p}
+            message={legacyToastMessage}
+            kind={legacyToastKind}
+            bottom={footerHeight + insets.bottom + 12}
+            onDismiss={dismissToast}
+          />
+        )}
+        {legacyFileSheet && (
+          <VideoFileSheet
+            title={legacyFileTitle}
+            canSave={canSaveVideo()}
+            canOpen={canOpenVideo()}
+            p={p}
+            onClose={dismissFileSheet}
+            onAction={(action) => {
+              const uri = legacyFileUri;
+              const title = legacyFileTitle;
+              setFileSheet(null);
+              void fileActions(uri, title, action);
+            }}
+          />
+        )}
       </SafeAreaView>
     </Modal>
   );

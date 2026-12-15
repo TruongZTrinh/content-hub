@@ -14,7 +14,9 @@
         "backgroundColor": "#784A92"
       },
       "allowBackup": false,
-      "blockedPermissions": ["android.permission.RECORD_AUDIO"],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ],
       "versionCode": 4
     },
     "ios": {
@@ -42,7 +44,15 @@
       "./plugins/withMediaEngine",
       "./plugins/withInbox",
       "./plugins/withPortableNativeBuild",
-      "./plugins/withBackup"
+      "./plugins/withBackup",
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-8676381818985524~9259417968",
+          "delayAppMeasurementInit": true
+        }
+      ],
+      "./plugins/withAdsSafety"
     ],
     "icon": "./assets/icon.png"
   }

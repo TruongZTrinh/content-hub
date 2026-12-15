@@ -1,0 +1,165 @@
+{
+  "screens": 27,
+  "nodes": 2124,
+  "actionControls": 368,
+  "imageReferences": 48,
+  "styleVariants": 594,
+  "unmappedClasses": {},
+  "screenMap": {
+    "HomeWorkspace": {
+      "source": "home_creator_workspace/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "quick-actions-sheet"
+      ]
+    },
+    "GlobalSearch": {
+      "source": "global_search/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "SmartInbox": {
+      "source": "smart_inbox/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "SourceFolders": {
+      "source": "source_folder_management/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ContentLibrary": {
+      "source": "content_library/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "detail-sheet"
+      ]
+    },
+    "ContentPackageEditor": {
+      "source": "content_package_editor/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "CaptionStudio": {
+      "source": "caption_studio/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "MediaDownloader": {
+      "source": "media_downloader/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "MediaTools": {
+      "source": "mediatools/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ImageAudioTools": {
+      "source": "image_audio_tools/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "LosslessVideoEditor": {
+      "source": "lossless_video_editor/code.html",
+      "defaultTheme": "dark",
+      "overlays": [
+        "timestamp-sheet",
+        "export-sheet",
+        "fullscreen-modal"
+      ]
+    },
+    "VideoMerge": {
+      "source": "video_merge/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "VideoReexport": {
+      "source": "video_re_export/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "CompressConvert": {
+      "source": "video_compression_conversion/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ProcessingQueue": {
+      "source": "media_processing_queue/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ExportResult": {
+      "source": "media_export_result/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "AccountsManager": {
+      "source": "multi_account_manager/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "switcher-sheet"
+      ]
+    },
+    "TikTokAccountSwitcher": {
+      "source": "tiktok_quick_account_switcher/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "MultiAccountPublishing": {
+      "source": "multi_account_publishing/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "switcher-sheet"
+      ]
+    },
+    "PublishingDetail": {
+      "source": "publishing_detail_confirmation/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ContentPlanner": {
+      "source": "content_planner/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "ChannelManagement": {
+      "source": "channel_management/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "channel-sheet"
+      ]
+    },
+    "AutomationBuilder": {
+      "source": "automation_rule_builder/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "BackupRestore": {
+      "source": "backup_restoration/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    },
+    "SettingsManagement": {
+      "source": "settings_management/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "storage-sheet",
+        "prefs-sheet",
+        "appearance-sheet"
+      ]
+    },
+    "PrivacyPermissions": {
+      "source": "privacy_android_permissions/code.html",
+      "defaultTheme": "light",
+      "overlays": [
+        "revoke-dialog"
+      ]
+    },
+    "SharedOverlays": {
+      "source": "shared_overlays_sheets/code.html",
+      "defaultTheme": "light",
+      "overlays": []
+    }
+  }
+}

@@ -14,6 +14,7 @@ export function InboxSources({
   scan,
   execute,
   pickMedia,
+  initialExpanded = false,
 }: {
   library: Library;
   p: Palette;
@@ -22,11 +23,12 @@ export function InboxSources({
   scan: () => Promise<void>;
   execute: (fn: () => Promise<void>) => Promise<void>;
   pickMedia: () => Promise<void>;
+  initialExpanded?: boolean;
 }) {
   const [error, setError] = useState("");
   const [working, setWorking] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [showSetup, setShowSetup] = useState(false);
+  const [expanded, setExpanded] = useState(initialExpanded);
+  const [showSetup, setShowSetup] = useState(initialExpanded);
   async function action(fn: () => Promise<void>) {
     setWorking(true);
     setError("");

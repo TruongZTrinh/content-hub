@@ -15,20 +15,29 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useDevicePreferences } from "./preferences";
 import { useEffect, useState, type ReactNode } from "react";
-export function usePalette(accent = "#784a92") {
+export function usePalette(accent = "#00685f") {
   const prefs = useDevicePreferences("content-hub");
-  const dark = useColorScheme() === "dark";
+  const systemColorScheme = useColorScheme();
+  const dark =
+    prefs.theme === "dark" ||
+    (prefs.theme === "system" && systemColorScheme === "dark");
   return {
     ...prefs,
-    bg: dark ? "#111923" : "#f6f5f8",
-    surface: dark ? "#1b2634" : "#ffffff",
-    text: dark ? "#edf3fb" : "#152238",
-    muted: dark ? "#b0bfd0" : "#526378",
-    border: dark ? "#354356" : "#dde4ee",
-    accent: dark ? "#d9b1f1" : accent,
-    tint: dark ? "#493052" : "#f0e7f6",
-    onAccent: dark ? "#15233c" : "#ffffff",
-    danger: dark ? "#ffabb4" : "#b42332",
+    dark,
+    bg: dark ? "#0f1413" : "#f5faf8",
+    surface: dark ? "#1b2120" : "#ffffff",
+    text: dark ? "#dee4e1" : "#171d1c",
+    muted: dark ? "#bcc9c6" : "#3d4947",
+    border: dark ? "#3d4947" : "#bcc9c6",
+    accent: dark ? "#6bd8cb" : accent,
+    secondary: dark ? "#8bd6b6" : "#1b6b51",
+    surfaceLow: dark ? "#171d1c" : "#f0f5f2",
+    secondaryContainer: dark ? "#005c43" : "#a6f2d1",
+    onSecondaryContainer: dark ? "#87d2b2" : "#237157",
+    tertiary: dark ? "#ffb59a" : "#924628",
+    tint: dark ? "#3d4947" : "#d8e5e2",
+    onAccent: dark ? "#003732" : "#ffffff",
+    danger: dark ? "#ffb4ab" : "#ba1a1a",
   };
 }
 export type Palette = ReturnType<typeof usePalette>;
@@ -57,10 +66,10 @@ export function Btn({
         minHeight: 48,
         paddingHorizontal: 15,
         paddingVertical: 12,
-        borderRadius: 10,
-        borderWidth: primary ? 0 : 1,
+        borderRadius: 999,
+        borderWidth: 0,
         borderColor: p.border,
-        backgroundColor: primary ? p.accent : p.surface,
+        backgroundColor: primary ? p.accent : p.surfaceLow,
         opacity: disabled ? 0.45 : pressed ? 0.7 : 1,
         alignItems: "center",
         justifyContent: "center",
@@ -137,16 +146,16 @@ export function Chips({
           onPress={() => onChange(i.id)}
           style={{
             padding: 12,
-            borderRadius: 12,
-            backgroundColor: i.id === value ? p.tint : p.surface,
-            borderWidth: 1,
+            borderRadius: 999,
+            backgroundColor: i.id === value ? p.accent : p.surface,
+            borderWidth: 0,
             borderColor: i.id === value ? p.accent : p.border,
             minHeight: 48,
           }}
         >
           <Text
             style={{
-              color: i.id === value ? p.accent : p.text,
+              color: i.id === value ? p.onAccent : p.text,
               fontWeight: "600",
             }}
           >
@@ -173,11 +182,15 @@ export function Sheet({
   children,
   onClose,
   p,
+  footer,
+  closeDisabled = false,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   p: Palette;
+  footer?: ReactNode;
+  closeDisabled?: boolean;
 }) {
   const [reduceMotion, setReduceMotion] = useState(true);
   useEffect(() => {
@@ -194,40 +207,57 @@ export function Sheet({
       presentationStyle="pageSheet"
       onRequestClose={onClose}
     >
-      <SafeAreaView style={{ flex: 1, backgroundColor: p.bg }}>
+      <SafeAreaView style={{ flex: 1, minHeight: 0, backgroundColor: p.bg }}>
         <KeyboardAvoidingView
-          style={{ flex: 1 }}
+          style={{ flex: 1, minHeight: 0 }}
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ padding: 22, gap: 20, paddingBottom: 50 }}
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 15,
+              paddingHorizontal: 20,
+              paddingVertical: 8,
+            }}
           >
-            <View
+            <Text
+              accessibilityRole="header"
               style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 15,
+                fontSize: 20,
+                fontWeight: "800",
+                color: p.text,
+                flex: 1,
               }}
             >
-              <Text
-                accessibilityRole="header"
-                style={{
-                  fontSize: 24,
-                  fontWeight: "800",
-                  color: p.text,
-                  flex: 1,
-                }}
-              >
-                {p.t(title)}
-              </Text>
-              <Btn p={p} onPress={onClose}>
-                Close
-              </Btn>
-            </View>
+              {p.t(title)}
+            </Text>
+            <Btn p={p} disabled={closeDisabled} onPress={onClose}>
+              Close
+            </Btn>
+          </View>
+          <ScrollView
+            style={{ flex: 1, minHeight: 0 }}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ padding: 18, gap: 14, paddingBottom: 24 }}
+          >
             {children}
           </ScrollView>
+          {footer && (
+            <View
+              style={{
+                paddingHorizontal: 18,
+                paddingVertical: 10,
+                gap: 8,
+                backgroundColor: p.surface,
+                borderTopWidth: StyleSheet.hairlineWidth,
+                borderTopColor: p.border,
+              }}
+            >
+              {footer}
+            </View>
+          )}
         </KeyboardAvoidingView>
       </SafeAreaView>
     </Modal>
@@ -239,10 +269,10 @@ export function Card({ children, p }: { children: ReactNode; p: Palette }) {
       style={{
         backgroundColor: p.surface,
         borderRadius: 16,
-        borderWidth: 1,
+        borderWidth: 0,
         borderColor: p.border,
         padding: 16,
-        gap: 14,
+        gap: 12,
       }}
     >
       {children}
@@ -253,7 +283,7 @@ export function Heading({ children, p }: { children: ReactNode; p: Palette }) {
   return (
     <Text
       accessibilityRole="header"
-      style={{ fontSize: 18, fontWeight: "700", color: p.text }}
+      style={{ fontSize: 15, lineHeight: 20, fontWeight: "600", color: p.text }}
     >
       {children}
     </Text>

@@ -3,7 +3,15 @@ import { AppState, Text, View } from "react-native";
 import { useVideoPlayer, VideoView, type VideoPlayerStatus } from "expo-video";
 import type { Palette } from "./ui";
 
-export function VideoPreview({ uri, p }: { uri: string; p: Palette }) {
+export function VideoPreview({
+  uri,
+  p,
+  compact = false,
+}: {
+  uri: string;
+  p: Palette;
+  compact?: boolean;
+}) {
   const player = useVideoPlayer(uri);
   const [status, setStatus] = useState<VideoPlayerStatus>(player.status);
   useEffect(() => {
@@ -30,6 +38,7 @@ export function VideoPreview({ uri, p }: { uri: string; p: Palette }) {
         style={{
           width: "100%",
           aspectRatio: 16 / 9,
+          maxHeight: compact ? 180 : undefined,
           borderRadius: 14,
           backgroundColor: "#000000",
         }}

@@ -142,4 +142,4 @@ scripts/                Build, packaging and verification helpers
 docs/                   Architecture, release evidence, security and screenshots
 ```
 
-No backend, third-party analytics, automatic social login, automated posting, or cross-device synchronization is implemented. The previews are not represented as production-ready.
+No backend, separate analytics SDK, automatic social login, automated posting, or cross-device synchronization is implemented. Android AdMob integration is consent-gated and test-only by default; Google Mobile Ads may use device/network information when enabled. Local media/captions are not passed to ad requests. See [Android ads setup and remaining verification](docs/ADMOB_ANDROID.md). The previews are not represented as production-ready.

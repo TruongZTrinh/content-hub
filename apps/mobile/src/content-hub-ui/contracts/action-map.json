@@ -1,0 +1,3258 @@
+{
+  "HomeWorkspace/lang-toggle": {
+    "kind": "press",
+    "label": "Switch language",
+    "target": null,
+    "attrs": {
+      "id": "lang-toggle",
+      "aria-label": "Switch language",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm"
+  },
+  "HomeWorkspace/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "HomeWorkspace/main.1.2.1.5.2": {
+    "kind": "press",
+    "label": "Resume",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-4 rounded-full bg-gradient-to-r from-light-primary to-light-secondary text-light-on-primary font-body text-label-md inline-flex items-center justify-center gap-1 shadow-md shrink-0"
+  },
+  "HomeWorkspace/main.2.1.2": {
+    "kind": "press",
+    "label": "Smart Inbox",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "font-body text-label-md text-light-primary dark:text-dark-primary inline-flex items-center gap-1"
+  },
+  "HomeWorkspace/main.2.2.1": {
+    "kind": "press",
+    "label": "6 Ready",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container p-3 shadow-sm flex flex-col gap-1"
+  },
+  "HomeWorkspace/main.2.2.2": {
+    "kind": "press",
+    "label": "3 No Caption",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3 shadow-sm flex flex-col gap-1"
+  },
+  "HomeWorkspace/main.2.2.3": {
+    "kind": "press",
+    "label": "4 Unclassified",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-3 shadow-sm flex flex-col gap-1"
+  },
+  "HomeWorkspace/main.3.2.2.1": {
+    "kind": "press",
+    "label": "Edit Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-3.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center"
+  },
+  "HomeWorkspace/main.3.2.2.2": {
+    "kind": "press",
+    "label": "Publish",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "min-h-9 px-4 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center gap-1.5 shadow-sm"
+  },
+  "HomeWorkspace/main.4.1.2": {
+    "kind": "press",
+    "label": "View all",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "font-body text-label-md text-light-primary dark:text-dark-primary"
+  },
+  "HomeWorkspace/main.4.2.1": {
+    "kind": "press",
+    "label": "@tpt.gaming · TikTok 2 clips ready · Next 20:00 2 QUEUED",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "p-3.5 flex items-center justify-between gap-3"
+  },
+  "HomeWorkspace/main.4.2.2": {
+    "kind": "press",
+    "label": "@tpt.tech · IG & Shorts 1 awaiting confirmation CONFIRM",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "p-3.5 flex items-center justify-between gap-3"
+  },
+  "HomeWorkspace/main.5.1.2": {
+    "kind": "press",
+    "label": "All 9 tools",
+    "target": "MediaTools",
+    "attrs": {},
+    "classes": "font-body text-label-md text-light-primary dark:text-dark-primary"
+  },
+  "HomeWorkspace/main.5.2.1": {
+    "kind": "press",
+    "label": "Lossless Cut",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex flex-col gap-1.5"
+  },
+  "HomeWorkspace/main.5.2.2": {
+    "kind": "press",
+    "label": "Re-export",
+    "target": "VideoReexport",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex flex-col gap-1.5"
+  },
+  "HomeWorkspace/main.5.2.3": {
+    "kind": "press",
+    "label": "Downloader",
+    "target": "MediaDownloader",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex flex-col gap-1.5"
+  },
+  "HomeWorkspace/main.5.3.3.2": {
+    "kind": "press",
+    "label": "Cancel",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-sm text-light-error dark:text-dark-error"
+  },
+  "HomeWorkspace/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "HomeWorkspace/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "HomeWorkspace/quick-actions-btn": {
+    "kind": "press",
+    "label": "Open Quick Actions",
+    "target": null,
+    "attrs": {
+      "id": "quick-actions-btn",
+      "aria-label": "Open Quick Actions",
+      "type": "button"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center transition-transform duration-state-change active:scale-95"
+  },
+  "HomeWorkspace/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "HomeWorkspace/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "HomeWorkspace/sheet-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "sheet-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "HomeWorkspace/close-qa": {
+    "kind": "press",
+    "label": "Close Quick Actions",
+    "target": null,
+    "attrs": {
+      "id": "close-qa",
+      "aria-label": "Close Quick Actions",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.1": {
+    "kind": "press",
+    "label": "Import media",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.2": {
+    "kind": "press",
+    "label": "Download media",
+    "target": "MediaDownloader",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.3": {
+    "kind": "press",
+    "label": "Scan folders",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.4": {
+    "kind": "press",
+    "label": "Cut video",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.5": {
+    "kind": "press",
+    "label": "Re-export video",
+    "target": "VideoReexport",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.6": {
+    "kind": "press",
+    "label": "Create package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary flex items-center gap-2.5 shadow-sm"
+  },
+  "HomeWorkspace/quick-actions-sheet.2.3.7": {
+    "kind": "press",
+    "label": "More MediaTools",
+    "target": "MediaTools",
+    "attrs": {},
+    "classes": "p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex items-center gap-2.5"
+  },
+  "GlobalSearch/header.1.1": {
+    "kind": "press",
+    "label": "Back to Home",
+    "target": "HomeWorkspace",
+    "attrs": {
+      "aria-label": "Back to Home"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "GlobalSearch/search-input": {
+    "kind": "input",
+    "label": "Search media, captions, packages, accounts, tools",
+    "attrs": {
+      "id": "search-input",
+      "aria-label": "Search media, captions, packages, accounts, tools",
+      "value": "Valorant",
+      "type": "search"
+    }
+  },
+  "GlobalSearch/clear-search": {
+    "kind": "press",
+    "label": "Clear search",
+    "target": null,
+    "attrs": {
+      "id": "clear-search",
+      "aria-label": "Clear search",
+      "type": "button"
+    },
+    "classes": "w-7 h-7 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "GlobalSearch/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "GlobalSearch/header.2.1": {
+    "kind": "press",
+    "label": "All (6)",
+    "target": null,
+    "attrs": {
+      "aria-selected": "true",
+      "type": "button"
+    },
+    "classes": "scope-chip min-h-8 px-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md shrink-0"
+  },
+  "GlobalSearch/header.2.2": {
+    "kind": "press",
+    "label": "Media",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "scope-chip min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "GlobalSearch/header.2.3": {
+    "kind": "press",
+    "label": "Packages",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "scope-chip min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "GlobalSearch/header.2.4": {
+    "kind": "press",
+    "label": "Captions",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "scope-chip min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "GlobalSearch/header.2.5": {
+    "kind": "press",
+    "label": "Tools",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "scope-chip min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "GlobalSearch/main.1.1.2": {
+    "kind": "press",
+    "label": "Clear history",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-sm text-light-primary dark:text-dark-primary"
+  },
+  "GlobalSearch/main.1.2.1": {
+    "kind": "press",
+    "label": "Góc làm việc",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1.5"
+  },
+  "GlobalSearch/main.1.2.2": {
+    "kind": "press",
+    "label": "H.265 preset",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1.5"
+  },
+  "GlobalSearch/main.1.2.3": {
+    "kind": "press",
+    "label": "@tpt.gaming",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1.5"
+  },
+  "GlobalSearch/main.2.2.1": {
+    "kind": "press",
+    "label": "Valorant_Clutch_Lotus.mp4 CUT 04:18 · 1080p60 · /Movies/Valorant",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex items-center gap-3"
+  },
+  "GlobalSearch/main.2.2.2": {
+    "kind": "press",
+    "label": "Lotus 1v4 Clutch Highlights READY Package · @tpt.gaming · Caption matched",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex items-center gap-3"
+  },
+  "GlobalSearch/main.3.2": {
+    "kind": "press",
+    "label": "valorant_lotus_captions.docx DOCX “Pha clutch 1v4 Lotus cực gắt cùng Phantom #valorant #tptgaming…”",
+    "target": "CaptionStudio",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex items-start gap-3"
+  },
+  "GlobalSearch/main.4.2.1": {
+    "kind": "press",
+    "label": "@tpt.gaming Channel rules",
+    "target": "ChannelManagement",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex items-center gap-2.5"
+  },
+  "GlobalSearch/main.4.2.2": {
+    "kind": "press",
+    "label": "Lossless Cut Keyframe trim",
+    "target": "MediaTools",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3 flex items-center gap-2.5"
+  },
+  "SmartInbox/scan-btn": {
+    "kind": "press",
+    "label": "Scan",
+    "target": null,
+    "attrs": {
+      "id": "scan-btn",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1 shadow-sm"
+  },
+  "SmartInbox/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SmartInbox/main.1.1.2": {
+    "kind": "input",
+    "label": "Filter media, .docx, @channel...",
+    "attrs": {
+      "type": "search"
+    }
+  },
+  "SmartInbox/main.1.2": {
+    "kind": "press",
+    "label": "Watched folders",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Watched folders"
+    },
+    "classes": "w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SmartInbox/main.2.1": {
+    "kind": "press",
+    "label": "All (13)",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "true",
+      "data-filter": "all",
+      "type": "button"
+    },
+    "classes": "filter-chip shrink-0 min-h-8 px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md shadow-sm"
+  },
+  "SmartInbox/main.2.2": {
+    "kind": "press",
+    "label": "Ready (6)",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "data-filter": "ready",
+      "type": "button"
+    },
+    "classes": "filter-chip shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "SmartInbox/main.2.3": {
+    "kind": "press",
+    "label": "No Caption (3)",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "data-filter": "missing",
+      "type": "button"
+    },
+    "classes": "filter-chip shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "SmartInbox/main.2.4": {
+    "kind": "press",
+    "label": "Duplicates (2)",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "data-filter": "conflict",
+      "type": "button"
+    },
+    "classes": "filter-chip shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "SmartInbox/main.3.1.2.1.1": {
+    "kind": "choice",
+    "label": "Select",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "SmartInbox/main.3.1.2.2.1": {
+    "kind": "press",
+    "label": "Cut",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center"
+  },
+  "SmartInbox/main.3.1.2.2.2": {
+    "kind": "press",
+    "label": "Prepare",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-4 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center shadow-sm"
+  },
+  "SmartInbox/main.3.2.2.1.1": {
+    "kind": "choice",
+    "label": "Select",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "SmartInbox/main.3.2.2.2": {
+    "kind": "press",
+    "label": "Prepare",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-4 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center shadow-sm"
+  },
+  "SmartInbox/main.3.3.2.1": {
+    "kind": "press",
+    "label": "Add Caption",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-9 px-4 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center"
+  },
+  "SmartInbox/main.3.4.2": {
+    "kind": "press",
+    "label": "Resolve",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-sm shrink-0"
+  },
+  "SmartInbox/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SmartInbox/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "SmartInbox/nav.3.1": {
+    "kind": "press",
+    "label": "Create Content Package",
+    "target": "ContentPackageEditor",
+    "attrs": {
+      "aria-label": "Create Content Package"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center"
+  },
+  "SmartInbox/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SmartInbox/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SourceFolders/header.1.1": {
+    "kind": "press",
+    "label": "Back to Smart Inbox",
+    "target": "SmartInbox",
+    "attrs": {
+      "aria-label": "Back to Smart Inbox"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SourceFolders/rescan-all-btn": {
+    "kind": "press",
+    "label": "Rescan",
+    "target": null,
+    "attrs": {
+      "id": "rescan-all-btn",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1 shadow-sm"
+  },
+  "SourceFolders/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SourceFolders/main.2.2.1.2": {
+    "kind": "press",
+    "label": "Folder options",
+    "target": null,
+    "attrs": {
+      "aria-label": "Folder options",
+      "type": "button"
+    },
+    "classes": "remove-folder-btn w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SourceFolders/main.2.3.1.2": {
+    "kind": "press",
+    "label": "Folder options",
+    "target": null,
+    "attrs": {
+      "aria-label": "Folder options",
+      "type": "button"
+    },
+    "classes": "remove-folder-btn w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SourceFolders/main.2.4.3.1": {
+    "kind": "press",
+    "label": "Remove Access",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "remove-folder-btn min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm"
+  },
+  "SourceFolders/main.2.4.3.2": {
+    "kind": "press",
+    "label": "Re-authorize",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3.5 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-body text-label-sm"
+  },
+  "SourceFolders/footer.1": {
+    "kind": "press",
+    "label": "Add Authorized Folder",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "ContentLibrary/view-toggle": {
+    "kind": "press",
+    "label": "Switch grid or list view",
+    "target": null,
+    "attrs": {
+      "id": "view-toggle",
+      "aria-label": "Switch grid or list view",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ContentLibrary/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentLibrary/main.1.1.2": {
+    "kind": "input",
+    "label": "Search clips, carousels, @channel...",
+    "attrs": {
+      "type": "search"
+    }
+  },
+  "ContentLibrary/main.1.2": {
+    "kind": "press",
+    "label": "Inbox (13)",
+    "target": "SmartInbox",
+    "attrs": {},
+    "classes": "h-11 px-3.5 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1.5 shadow-sm shrink-0"
+  },
+  "ContentLibrary/main.2.1": {
+    "kind": "press",
+    "label": "All Media",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "true",
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md shadow-sm"
+  },
+  "ContentLibrary/main.2.2": {
+    "kind": "press",
+    "label": "Videos",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "ContentLibrary/main.2.3": {
+    "kind": "press",
+    "label": "Carousels",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "ContentLibrary/main.2.4": {
+    "kind": "press",
+    "label": "Prepared",
+    "target": null,
+    "attrs": {
+      "aria-pressed": "false",
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm"
+  },
+  "ContentLibrary/main.3.1.1": {
+    "kind": "press",
+    "label": "02:44 1080p60",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "open-detail text-left relative h-28 w-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high"
+  },
+  "ContentLibrary/main.3.2.1": {
+    "kind": "press",
+    "label": "4 slides",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "open-detail text-left relative h-28 w-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high"
+  },
+  "ContentLibrary/main.3.3.1": {
+    "kind": "press",
+    "label": "00:58",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "open-detail text-left relative h-28 w-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high"
+  },
+  "ContentLibrary/main.3.4.1": {
+    "kind": "press",
+    "label": "RAW · 4K",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "open-detail text-left relative h-28 w-full overflow-hidden bg-light-surface-container-high dark:bg-dark-surface-container-high"
+  },
+  "ContentLibrary/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentLibrary/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "ContentLibrary/nav.3.1": {
+    "kind": "press",
+    "label": "Open Quick Actions",
+    "target": null,
+    "attrs": {
+      "aria-label": "Open Quick Actions"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center"
+  },
+  "ContentLibrary/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentLibrary/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentLibrary/detail-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "detail-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "ContentLibrary/close-detail": {
+    "kind": "press",
+    "label": "Close details",
+    "target": null,
+    "attrs": {
+      "id": "close-detail",
+      "aria-label": "Close details",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center"
+  },
+  "ContentLibrary/detail-sheet.2.4.1": {
+    "kind": "press",
+    "label": "Cut",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1"
+  },
+  "ContentLibrary/detail-sheet.2.4.2": {
+    "kind": "press",
+    "label": "Re-export",
+    "target": "VideoReexport",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1"
+  },
+  "ContentLibrary/detail-sheet.2.4.3": {
+    "kind": "press",
+    "label": "Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center justify-center gap-1"
+  },
+  "ContentPackageEditor/header.1.1": {
+    "kind": "press",
+    "label": "Back to Smart Inbox",
+    "target": "SmartInbox",
+    "attrs": {
+      "aria-label": "Back to Smart Inbox"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ContentPackageEditor/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentPackageEditor/main.1.2.4": {
+    "kind": "press",
+    "label": "Add",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "aspect-square rounded-md bg-light-surface-container-low dark:bg-dark-surface-container flex flex-col items-center justify-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-sm"
+  },
+  "ContentPackageEditor/main.2.1.2.1": {
+    "kind": "press",
+    "label": "Format",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "ContentPackageEditor/main.2.1.2.2": {
+    "kind": "press",
+    "label": "Copy",
+    "target": null,
+    "attrs": {
+      "data-copy-target": "caption-text",
+      "type": "button"
+    },
+    "classes": "copy-btn min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "ContentPackageEditor/caption-text": {
+    "kind": "input",
+    "label": "",
+    "attrs": {
+      "id": "caption-text"
+    }
+  },
+  "ContentPackageEditor/main.3.1.2": {
+    "kind": "press",
+    "label": "Copy Tags",
+    "target": null,
+    "attrs": {
+      "data-copy-value": "#setupgoclamviec #tptworkspace #desksetup2026 #creatortools",
+      "type": "button"
+    },
+    "classes": "copy-btn min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "ContentPackageEditor/main.4.1.2": {
+    "kind": "press",
+    "label": "Copy",
+    "target": null,
+    "attrs": {
+      "data-copy-value": "Shot by TPT Studio · Authorized",
+      "type": "button"
+    },
+    "classes": "copy-btn min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "ContentPackageEditor/main.4.2.1": {
+    "kind": "press",
+    "label": "@tpt.tech · IG",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1.5"
+  },
+  "ContentPackageEditor/main.4.2.2": {
+    "kind": "press",
+    "label": "@tpt.shorts · YT",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1.5"
+  },
+  "ContentPackageEditor/copy-all-btn": {
+    "kind": "press",
+    "label": "Copy All Text",
+    "target": null,
+    "attrs": {
+      "id": "copy-all-btn",
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "ContentPackageEditor/footer.2": {
+    "kind": "press",
+    "label": "Publish Now",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "min-h-11 px-4 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-1.5 shadow-md"
+  },
+  "CaptionStudio/header.1.1": {
+    "kind": "press",
+    "label": "Back to Package Editor",
+    "target": "ContentPackageEditor",
+    "attrs": {
+      "aria-label": "Back to Package Editor"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "CaptionStudio/header.2.1": {
+    "kind": "press",
+    "label": "Undo",
+    "target": null,
+    "attrs": {
+      "aria-label": "Undo",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "CaptionStudio/header.2.2": {
+    "kind": "press",
+    "label": "Redo",
+    "target": null,
+    "attrs": {
+      "aria-label": "Redo",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "CaptionStudio/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "CaptionStudio/main.1.1.1": {
+    "kind": "press",
+    "label": "Tiếng Việt",
+    "target": null,
+    "attrs": {
+      "aria-selected": "true",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-md shadow-sm"
+  },
+  "CaptionStudio/main.1.1.2": {
+    "kind": "press",
+    "label": "English",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md"
+  },
+  "CaptionStudio/main.1.2": {
+    "kind": "press",
+    "label": "Import DOCX/MD",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1.5 shadow-sm"
+  },
+  "CaptionStudio/main.2.1.1": {
+    "kind": "press",
+    "label": "Find & Replace",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "CaptionStudio/main.2.1.2": {
+    "kind": "press",
+    "label": "Clean Spaces",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "CaptionStudio/main.2.1.3": {
+    "kind": "press",
+    "label": "Line Breaks",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "shrink-0 min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "CaptionStudio/main.2.2": {
+    "kind": "input",
+    "label": "Caption text",
+    "attrs": {
+      "aria-label": "Caption text"
+    }
+  },
+  "CaptionStudio/main.3.2.1": {
+    "kind": "press",
+    "label": "+ Gaming VN Set (8)",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-body text-label-md"
+  },
+  "CaptionStudio/main.3.2.2": {
+    "kind": "press",
+    "label": "+ Attribution Footer",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md"
+  },
+  "CaptionStudio/footer.1": {
+    "kind": "press",
+    "label": "Copy Text",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "CaptionStudio/footer.2": {
+    "kind": "press",
+    "label": "Apply to Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-11 px-3 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-1.5 shadow-md"
+  },
+  "MediaDownloader/header.1.1": {
+    "kind": "press",
+    "label": "Back to Home",
+    "target": "HomeWorkspace",
+    "attrs": {
+      "aria-label": "Back to Home"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "MediaDownloader/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MediaDownloader/main.1.1.2": {
+    "kind": "input",
+    "label": "Media URL",
+    "attrs": {
+      "aria-label": "Media URL",
+      "value": "https://youtube.com/shorts/tpt-setup-2026",
+      "type": "url"
+    }
+  },
+  "MediaDownloader/main.1.1.3": {
+    "kind": "press",
+    "label": "Paste",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm shrink-0"
+  },
+  "MediaDownloader/main.2.2.1": {
+    "kind": "press",
+    "label": "1080p60",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm flex flex-col items-center justify-center py-1"
+  },
+  "MediaDownloader/main.2.2.2": {
+    "kind": "press",
+    "label": "720p",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm flex flex-col items-center justify-center py-1"
+  },
+  "MediaDownloader/main.2.2.3": {
+    "kind": "press",
+    "label": "Audio M4A",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm flex flex-col items-center justify-center py-1"
+  },
+  "MediaDownloader/main.2.3": {
+    "kind": "press",
+    "label": "Download & Import (64 MB)",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg shadow-md inline-flex items-center justify-center gap-2"
+  },
+  "MediaDownloader/main.3.2.3.2": {
+    "kind": "press",
+    "label": "Cancel",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-sm text-light-error dark:text-dark-error"
+  },
+  "MediaDownloader/main.3.3.2": {
+    "kind": "press",
+    "label": "Retry",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-body text-label-sm shrink-0"
+  },
+  "MediaTools/header.1.1": {
+    "kind": "press",
+    "label": "Back to Home",
+    "target": "HomeWorkspace",
+    "attrs": {
+      "aria-label": "Back to Home"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "MediaTools/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MediaTools/main.1.2.3.2": {
+    "kind": "press",
+    "label": "Cancel",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-md text-light-error dark:text-dark-error"
+  },
+  "MediaTools/main.1.3.2": {
+    "kind": "press",
+    "label": "Publish",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm inline-flex items-center shrink-0"
+  },
+  "MediaTools/main.2.2.1": {
+    "kind": "press",
+    "label": "KEYFRAME Lossless Cut Trim without re-encoding",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "rounded-md bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-md p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.2": {
+    "kind": "press",
+    "label": "H.264/265 Video Re-export Resolution, FPS & bitrate",
+    "target": "VideoReexport",
+    "attrs": {},
+    "classes": "rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.3": {
+    "kind": "press",
+    "label": "CONCAT Merge Videos Join matching clips",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.4": {
+    "kind": "press",
+    "label": "TARGET MB Compress Video Shrink file size fast",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.5": {
+    "kind": "press",
+    "label": "MP4/MKV Format Convert Remux MKV/MOV to MP4",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.6": {
+    "kind": "press",
+    "label": "AAC/WAV Extract Audio Pull clean audio track",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.7": {
+    "kind": "press",
+    "label": "WEBP/JPG Image Optimizer Batch resize & convert",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.2.8": {
+    "kind": "press",
+    "label": "METADATA Media Inspector Bitrate, GOP & streams",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "text-left rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex flex-col gap-2"
+  },
+  "MediaTools/main.2.3": {
+    "kind": "press",
+    "label": "Batch Processing Queue Apply preset to multiple clips or carousels",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "w-full rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm p-3.5 flex items-center justify-between gap-3"
+  },
+  "ImageAudioTools/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "ImageAudioTools/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "ImageAudioTools/tab-image": {
+    "kind": "press",
+    "label": "Image Tools",
+    "target": null,
+    "attrs": {
+      "id": "tab-image",
+      "aria-selected": "true",
+      "type": "button"
+    },
+    "classes": "min-h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm font-body text-label-lg text-light-primary dark:text-dark-primary"
+  },
+  "ImageAudioTools/tab-audio": {
+    "kind": "press",
+    "label": "Audio Tools",
+    "target": null,
+    "attrs": {
+      "id": "tab-audio",
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "min-h-9 rounded-full font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ImageAudioTools/main.2.1.2.1.2.1": {
+    "kind": "press",
+    "label": "4:5",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm"
+  },
+  "ImageAudioTools/main.2.1.2.1.2.2": {
+    "kind": "press",
+    "label": "9:16",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ImageAudioTools/main.2.1.2.1.2.3": {
+    "kind": "press",
+    "label": "1:1",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ImageAudioTools/main.2.1.2.2.2": {
+    "kind": "choice",
+    "label": "Strip EXIF & GPS Metadata Remove camera & location tags",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "ImageAudioTools/main.2.2": {
+    "kind": "press",
+    "label": "Export 4 Optimized Photos",
+    "target": "ExportResult",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "ImageAudioTools/main.3.1.2.1": {
+    "kind": "press",
+    "label": "MP3 320k",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm"
+  },
+  "ImageAudioTools/main.3.1.2.2": {
+    "kind": "press",
+    "label": "M4A / AAC",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ImageAudioTools/main.3.1.2.3": {
+    "kind": "press",
+    "label": "WAV",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ImageAudioTools/main.3.1.3.2": {
+    "kind": "choice",
+    "label": "Normalize Loudness (-14 LUFS) Balance voiceover & background",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "ImageAudioTools/main.3.2": {
+    "kind": "press",
+    "label": "Extract Audio Track",
+    "target": "ExportResult",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "LosslessVideoEditor/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "LosslessVideoEditor/header.2.1": {
+    "kind": "press",
+    "label": "Re-export",
+    "target": "VideoReexport",
+    "attrs": {},
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center gap-1"
+  },
+  "LosslessVideoEditor/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "LosslessVideoEditor/play-toggle": {
+    "kind": "press",
+    "label": "Play or pause preview",
+    "target": null,
+    "attrs": {
+      "id": "play-toggle",
+      "aria-label": "Play or pause preview",
+      "type": "button"
+    },
+    "classes": "absolute inset-0 flex items-center justify-center"
+  },
+  "LosslessVideoEditor/open-fullscreen": {
+    "kind": "press",
+    "label": "Full-screen preview",
+    "target": null,
+    "attrs": {
+      "id": "open-fullscreen",
+      "aria-label": "Full-screen preview",
+      "type": "button"
+    },
+    "classes": "absolute bottom-2 right-2 w-8 h-8 rounded-full bg-light-scrim/80 text-light-on-primary flex items-center justify-center"
+  },
+  "LosslessVideoEditor/main.2.1.1": {
+    "kind": "press",
+    "label": "Lossless",
+    "target": null,
+    "attrs": {
+      "aria-selected": "true",
+      "data-mode": "lossless",
+      "type": "button"
+    },
+    "classes": "mode-tab min-h-9 px-2 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-md shadow-sm"
+  },
+  "LosslessVideoEditor/main.2.1.2": {
+    "kind": "press",
+    "label": "Smart Cut",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "data-mode": "smart",
+      "type": "button"
+    },
+    "classes": "mode-tab min-h-9 px-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md"
+  },
+  "LosslessVideoEditor/main.2.1.3": {
+    "kind": "press",
+    "label": "Precise",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "data-mode": "precise",
+      "type": "button"
+    },
+    "classes": "mode-tab min-h-9 px-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md"
+  },
+  "LosslessVideoEditor/main.3.1.1.1": {
+    "kind": "press",
+    "label": "Undo",
+    "target": null,
+    "attrs": {
+      "aria-label": "Undo",
+      "type": "button"
+    },
+    "classes": "w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "LosslessVideoEditor/main.3.1.1.2": {
+    "kind": "press",
+    "label": "Redo",
+    "target": null,
+    "attrs": {
+      "aria-label": "Redo",
+      "type": "button"
+    },
+    "classes": "w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "LosslessVideoEditor/zoom-btn": {
+    "kind": "press",
+    "label": "Cycle timeline zoom",
+    "target": null,
+    "attrs": {
+      "id": "zoom-btn",
+      "aria-label": "Cycle timeline zoom",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface inline-flex items-center gap-1"
+  },
+  "LosslessVideoEditor/snap-toggle": {
+    "kind": "press",
+    "label": "Snap",
+    "target": null,
+    "attrs": {
+      "id": "snap-toggle",
+      "aria-pressed": "true",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "LosslessVideoEditor/main.3.1.2.2": {
+    "kind": "press",
+    "label": "Previous keyframe",
+    "target": null,
+    "attrs": {
+      "aria-label": "Previous keyframe",
+      "type": "button"
+    },
+    "classes": "w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "LosslessVideoEditor/main.3.1.2.3": {
+    "kind": "press",
+    "label": "Next keyframe",
+    "target": null,
+    "attrs": {
+      "aria-label": "Next keyframe",
+      "type": "button"
+    },
+    "classes": "w-8 h-8 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "LosslessVideoEditor/edit-in-btn": {
+    "kind": "press",
+    "label": "In (Edit) 00:18.00",
+    "target": null,
+    "attrs": {
+      "id": "edit-in-btn",
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 flex items-center justify-between"
+  },
+  "LosslessVideoEditor/edit-out-btn": {
+    "kind": "press",
+    "label": "Out (Edit) 02:04.12",
+    "target": null,
+    "attrs": {
+      "id": "edit-out-btn",
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container px-3.5 flex items-center justify-between"
+  },
+  "LosslessVideoEditor/main.3.5.1": {
+    "kind": "press",
+    "label": "Split",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center justify-center gap-1"
+  },
+  "LosslessVideoEditor/main.3.5.2": {
+    "kind": "press",
+    "label": "Keep/Cut",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-2 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-sm inline-flex items-center justify-center gap-1"
+  },
+  "LosslessVideoEditor/main.3.5.3": {
+    "kind": "press",
+    "label": "Delete",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-2 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-sm inline-flex items-center justify-center gap-1"
+  },
+  "LosslessVideoEditor/footer.1": {
+    "kind": "press",
+    "label": "Save Draft",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "min-h-11 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "LosslessVideoEditor/open-export-sheet": {
+    "kind": "press",
+    "label": "Export Cut",
+    "target": null,
+    "attrs": {
+      "id": "open-export-sheet",
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-1.5 shadow-md"
+  },
+  "LosslessVideoEditor/timestamp-sheet.1": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {},
+    "classes": "sheet-scrim fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "LosslessVideoEditor/timestamp-sheet.2.2.2": {
+    "kind": "press",
+    "label": "close",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center"
+  },
+  "LosslessVideoEditor/timestamp-sheet.2.3.1": {
+    "kind": "press",
+    "label": "-100ms",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-mono-sm"
+  },
+  "LosslessVideoEditor/timestamp-sheet.2.3.3": {
+    "kind": "press",
+    "label": "+100ms",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-mono text-mono-sm"
+  },
+  "LosslessVideoEditor/timestamp-sheet.2.4": {
+    "kind": "press",
+    "label": "Apply Timestamp",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg"
+  },
+  "LosslessVideoEditor/export-sheet.1": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {},
+    "classes": "sheet-scrim fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "LosslessVideoEditor/export-sheet.2.2.2": {
+    "kind": "press",
+    "label": "close",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center"
+  },
+  "LosslessVideoEditor/export-sheet.2.5.1": {
+    "kind": "press",
+    "label": "Export File",
+    "target": "ExportResult",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center"
+  },
+  "LosslessVideoEditor/export-sheet.2.5.2": {
+    "kind": "press",
+    "label": "Export & Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center"
+  },
+  "LosslessVideoEditor/fullscreen-modal.1.2": {
+    "kind": "press",
+    "label": "Exit full-screen",
+    "target": null,
+    "attrs": {
+      "aria-label": "Exit full-screen",
+      "type": "button"
+    },
+    "classes": "close-sheets w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface flex items-center justify-center"
+  },
+  "LosslessVideoEditor/fullscreen-modal.3.1": {
+    "kind": "press",
+    "label": "play_arrow",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "w-12 h-12 rounded-full bg-gradient-to-r from-dark-primary to-dark-secondary text-dark-on-primary flex items-center justify-center"
+  },
+  "VideoMerge/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "VideoMerge/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "VideoMerge/main.2.1.2": {
+    "kind": "press",
+    "label": "+ Add Clip",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-md text-light-primary dark:text-dark-primary"
+  },
+  "VideoMerge/footer.1": {
+    "kind": "press",
+    "label": "Merge 3 Clips (Re-encode)",
+    "target": "ExportResult",
+    "attrs": {},
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "VideoReexport/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "VideoReexport/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "VideoReexport/main.2.2.1": {
+    "kind": "press",
+    "label": "Social 1080p 60fps · H.265",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "p-2.5 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container text-left shadow-sm"
+  },
+  "VideoReexport/main.2.2.2": {
+    "kind": "press",
+    "label": "Compact 720p 30fps · H.264",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "p-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-left shadow-sm"
+  },
+  "VideoReexport/main.2.2.3": {
+    "kind": "press",
+    "label": "Master High 4K · H.265",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "p-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface text-left shadow-sm"
+  },
+  "VideoReexport/footer.1": {
+    "kind": "press",
+    "label": "Save to Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "VideoReexport/footer.2": {
+    "kind": "press",
+    "label": "Prepare Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-1.5 shadow-md"
+  },
+  "CompressConvert/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "CompressConvert/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "CompressConvert/main.2.2.1": {
+    "kind": "press",
+    "label": "< 50 MB",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm shadow-sm"
+  },
+  "CompressConvert/main.2.2.2": {
+    "kind": "press",
+    "label": "~200 MB",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-mono text-mono-sm shadow-sm"
+  },
+  "CompressConvert/main.2.2.3": {
+    "kind": "press",
+    "label": "Custom",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm shadow-sm"
+  },
+  "CompressConvert/footer.1": {
+    "kind": "press",
+    "label": "Start Compression",
+    "target": "ProcessingQueue",
+    "attrs": {},
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "ProcessingQueue/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ProcessingQueue/header.2.1": {
+    "kind": "press",
+    "label": "Clear Done",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-sm"
+  },
+  "ProcessingQueue/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ProcessingQueue/main.1.3.1": {
+    "kind": "press",
+    "label": "Cancel Task",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-sm"
+  },
+  "ProcessingQueue/main.3.2": {
+    "kind": "press",
+    "label": "Result",
+    "target": "ExportResult",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm inline-flex items-center shrink-0"
+  },
+  "ProcessingQueue/main.4.2": {
+    "kind": "press",
+    "label": "Retry",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-body text-label-sm shrink-0"
+  },
+  "ExportResult/header.1.1": {
+    "kind": "press",
+    "label": "Back to MediaTools",
+    "target": "MediaTools",
+    "attrs": {
+      "aria-label": "Back to MediaTools"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ExportResult/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ExportResult/main.3.1": {
+    "kind": "press",
+    "label": "Save to Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "min-h-11 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "ExportResult/main.3.2": {
+    "kind": "press",
+    "label": "Save to Device",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "ExportResult/main.3.3": {
+    "kind": "press",
+    "label": "Open With",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "ExportResult/main.3.4": {
+    "kind": "press",
+    "label": "Share / File Hub",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "ExportResult/footer.1": {
+    "kind": "press",
+    "label": "Back to Editor",
+    "target": "LosslessVideoEditor",
+    "attrs": {},
+    "classes": "min-h-11 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "ExportResult/footer.2": {
+    "kind": "press",
+    "label": "Create Package",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "min-h-11 px-3 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-1.5 shadow-md"
+  },
+  "AccountsManager/header.2.1": {
+    "kind": "press",
+    "label": "Settings",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Settings"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AccountsManager/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AccountsManager/open-switcher": {
+    "kind": "press",
+    "label": "Switch",
+    "target": null,
+    "attrs": {
+      "id": "open-switcher",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3.5 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-md shrink-0 shadow-sm"
+  },
+  "AccountsManager/main.2.1.2": {
+    "kind": "press",
+    "label": "+ Add Account",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "font-body text-label-md text-light-primary dark:text-dark-primary"
+  },
+  "AccountsManager/main.2.2.2": {
+    "kind": "press",
+    "label": "1 QUEUED",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm shrink-0"
+  },
+  "AccountsManager/main.2.3.2": {
+    "kind": "press",
+    "label": "2 QUEUED",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "px-2.5 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm shrink-0"
+  },
+  "AccountsManager/main.3.2": {
+    "kind": "press",
+    "label": "Refresh",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-sm shadow-sm shrink-0"
+  },
+  "AccountsManager/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AccountsManager/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AccountsManager/nav.3.1": {
+    "kind": "press",
+    "label": "Create Content Package",
+    "target": "ContentPackageEditor",
+    "attrs": {
+      "aria-label": "Create Content Package"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center"
+  },
+  "AccountsManager/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AccountsManager/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "AccountsManager/switcher-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "switcher-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "AccountsManager/close-switcher": {
+    "kind": "press",
+    "label": "Close switcher",
+    "target": null,
+    "attrs": {
+      "id": "close-switcher",
+      "aria-label": "Close switcher",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center"
+  },
+  "AccountsManager/dismiss-switcher": {
+    "kind": "press",
+    "label": "Launch TikTok (@tpt.cats)",
+    "target": null,
+    "attrs": {
+      "id": "dismiss-switcher",
+      "type": "button"
+    },
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg shadow-md"
+  },
+  "TikTokAccountSwitcher/header.1.1": {
+    "kind": "press",
+    "label": "Back to Accounts",
+    "target": "AccountsManager",
+    "attrs": {
+      "aria-label": "Back to Accounts"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "TikTokAccountSwitcher/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "TikTokAccountSwitcher/main.1.1": {
+    "kind": "press",
+    "label": "1. Select",
+    "target": null,
+    "attrs": {
+      "data-state": "select",
+      "type": "button"
+    },
+    "classes": "state-tab min-h-8 px-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md shrink-0"
+  },
+  "TikTokAccountSwitcher/main.1.2": {
+    "kind": "press",
+    "label": "2. Verify",
+    "target": null,
+    "attrs": {
+      "data-state": "verify",
+      "type": "button"
+    },
+    "classes": "state-tab min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "TikTokAccountSwitcher/main.1.3": {
+    "kind": "press",
+    "label": "3. Permission",
+    "target": null,
+    "attrs": {
+      "data-state": "permission",
+      "type": "button"
+    },
+    "classes": "state-tab min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "TikTokAccountSwitcher/main.1.4": {
+    "kind": "press",
+    "label": "4. Fallback",
+    "target": null,
+    "attrs": {
+      "data-state": "fallback",
+      "type": "button"
+    },
+    "classes": "state-tab min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "TikTokAccountSwitcher/main.1.5": {
+    "kind": "press",
+    "label": "5. Cancelled",
+    "target": null,
+    "attrs": {
+      "data-state": "unavailable",
+      "type": "button"
+    },
+    "classes": "state-tab min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-md shadow-sm shrink-0"
+  },
+  "TikTokAccountSwitcher/main.2.2.2": {
+    "kind": "choice",
+    "label": "@tpt.gaming Valorant & FPS Clips",
+    "attrs": {
+      "name": "tt-acc",
+      "type": "radio"
+    }
+  },
+  "TikTokAccountSwitcher/main.2.3.2": {
+    "kind": "choice",
+    "label": "@tpt.tech Desk Setup & Gear",
+    "attrs": {
+      "name": "tt-acc",
+      "type": "radio"
+    }
+  },
+  "TikTokAccountSwitcher/main.2.4": {
+    "kind": "press",
+    "label": "Switch & Open TikTok",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-sm"
+  },
+  "TikTokAccountSwitcher/main.3.2.1": {
+    "kind": "press",
+    "label": "Wrong Account",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md"
+  },
+  "TikTokAccountSwitcher/main.3.2.2": {
+    "kind": "press",
+    "label": "Confirmed, Share",
+    "target": "PublishingDetail",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center justify-center"
+  },
+  "TikTokAccountSwitcher/main.4.2.1": {
+    "kind": "press",
+    "label": "Use Manual",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md"
+  },
+  "TikTokAccountSwitcher/main.4.2.2": {
+    "kind": "press",
+    "label": "Open Settings",
+    "target": "SettingsManagement",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center justify-center"
+  },
+  "TikTokAccountSwitcher/main.5.2": {
+    "kind": "press",
+    "label": "Open TikTok Manually",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2"
+  },
+  "TikTokAccountSwitcher/main.6.2": {
+    "kind": "press",
+    "label": "Return to Queue",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center"
+  },
+  "MultiAccountPublishing/open-switcher": {
+    "kind": "press",
+    "label": "Switcher",
+    "target": null,
+    "attrs": {
+      "id": "open-switcher",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center gap-1 shadow-sm"
+  },
+  "MultiAccountPublishing/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MultiAccountPublishing/main.1.1": {
+    "kind": "press",
+    "label": "@tpt.gaming TikTok · Verified",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "shrink-0 p-2 pr-3.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-md flex items-center gap-2"
+  },
+  "MultiAccountPublishing/main.1.2": {
+    "kind": "press",
+    "label": "@tpt.tech Instagram · 1",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "shrink-0 p-2 pr-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface flex items-center gap-2"
+  },
+  "MultiAccountPublishing/tab-queue": {
+    "kind": "press",
+    "label": "Queue (2)",
+    "target": null,
+    "attrs": {
+      "id": "tab-queue",
+      "aria-selected": "true",
+      "aria-controls": "panel-queue",
+      "type": "button"
+    },
+    "classes": "pub-tab inline-flex items-center justify-center gap-2 min-h-9 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-lg shadow-sm"
+  },
+  "MultiAccountPublishing/tab-history": {
+    "kind": "press",
+    "label": "History (14)",
+    "target": null,
+    "attrs": {
+      "id": "tab-history",
+      "aria-selected": "false",
+      "aria-controls": "panel-history",
+      "type": "button"
+    },
+    "classes": "pub-tab inline-flex items-center justify-center gap-2 min-h-9 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-lg"
+  },
+  "MultiAccountPublishing/main.2.2.1.2.1": {
+    "kind": "press",
+    "label": "Copy Caption",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "copy-cap-btn min-h-10 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "MultiAccountPublishing/main.2.2.1.2.2": {
+    "kind": "press",
+    "label": "Confirm Published",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "confirm-pub-btn min-h-10 px-3 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center justify-center gap-1.5 shadow-sm"
+  },
+  "MultiAccountPublishing/main.2.2.2.2.1": {
+    "kind": "press",
+    "label": "Copy Caption",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "copy-cap-btn min-h-10 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "MultiAccountPublishing/main.2.2.2.2.2": {
+    "kind": "press",
+    "label": "Share Media",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md inline-flex items-center justify-center gap-1.5"
+  },
+  "MultiAccountPublishing/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MultiAccountPublishing/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MultiAccountPublishing/nav.3.1": {
+    "kind": "press",
+    "label": "Create Content Package",
+    "target": "ContentPackageEditor",
+    "attrs": {
+      "aria-label": "Create Content Package"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center"
+  },
+  "MultiAccountPublishing/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "MultiAccountPublishing/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MultiAccountPublishing/switcher-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "switcher-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "MultiAccountPublishing/close-switcher": {
+    "kind": "press",
+    "label": "Close switcher",
+    "target": null,
+    "attrs": {
+      "id": "close-switcher",
+      "aria-label": "Close switcher",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "MultiAccountPublishing/dismiss-switcher-btn": {
+    "kind": "press",
+    "label": "Copy Caption & Open TikTok",
+    "target": null,
+    "attrs": {
+      "id": "dismiss-switcher-btn",
+      "type": "button"
+    },
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg shadow-md"
+  },
+  "PublishingDetail/header.1.1": {
+    "kind": "press",
+    "label": "Back to Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {
+      "aria-label": "Back to Publishing"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "PublishingDetail/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "PublishingDetail/main.1.2.2": {
+    "kind": "press",
+    "label": "Switch",
+    "target": "TikTokAccountSwitcher",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-sm inline-flex items-center shrink-0"
+  },
+  "PublishingDetail/copy-caption-btn": {
+    "kind": "press",
+    "label": "Copy",
+    "target": null,
+    "attrs": {
+      "id": "copy-caption-btn",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-sm inline-flex items-center gap-1"
+  },
+  "PublishingDetail/main.3.2": {
+    "kind": "press",
+    "label": "Open TikTok & Share Carousel",
+    "target": "TikTokAccountSwitcher",
+    "attrs": {},
+    "classes": "min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "PublishingDetail/confirm-pub-btn": {
+    "kind": "press",
+    "label": "Confirm Posted",
+    "target": null,
+    "attrs": {
+      "id": "confirm-pub-btn",
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "PublishingDetail/main.4.2.2": {
+    "kind": "press",
+    "label": "Mark Failed",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-lg inline-flex items-center justify-center gap-1.5"
+  },
+  "ContentPlanner/header.1.1": {
+    "kind": "press",
+    "label": "Back to Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {
+      "aria-label": "Back to Publishing"
+    },
+    "classes": "w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-light-on-surface dark:text-dark-on-surface"
+  },
+  "ContentPlanner/header.2.1.1": {
+    "kind": "press",
+    "label": "Week",
+    "target": null,
+    "attrs": {
+      "aria-selected": "true",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-body text-label-sm shadow-sm"
+  },
+  "ContentPlanner/header.2.1.2": {
+    "kind": "press",
+    "label": "Month",
+    "target": null,
+    "attrs": {
+      "aria-selected": "false",
+      "type": "button"
+    },
+    "classes": "min-h-8 px-2.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-label-sm"
+  },
+  "ContentPlanner/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ContentPlanner/main.1.1": {
+    "kind": "press",
+    "label": "Mon 14",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.2": {
+    "kind": "press",
+    "label": "Tue 15",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-gradient-to-b from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-md flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.3": {
+    "kind": "press",
+    "label": "Wed 16",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.4": {
+    "kind": "press",
+    "label": "Thu 17",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.5": {
+    "kind": "press",
+    "label": "Fri 18",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.6": {
+    "kind": "press",
+    "label": "Sat 19",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.1.7": {
+    "kind": "press",
+    "label": "Sun 20",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "py-2 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex flex-col items-center gap-0.5"
+  },
+  "ContentPlanner/main.3.2": {
+    "kind": "press",
+    "label": "Reschedule",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary font-body text-label-sm inline-flex items-center shrink-0"
+  },
+  "ContentPlanner/footer.1": {
+    "kind": "press",
+    "label": "Plan New Content",
+    "target": "ContentPackageEditor",
+    "attrs": {},
+    "classes": "w-full min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-md"
+  },
+  "ChannelManagement/header.1.1": {
+    "kind": "press",
+    "label": "Back to Settings",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Back to Settings"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "ChannelManagement/open-new-channel": {
+    "kind": "press",
+    "label": "New",
+    "target": null,
+    "attrs": {
+      "id": "open-new-channel",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center gap-1 shadow-sm"
+  },
+  "ChannelManagement/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ChannelManagement/main.1.1.2": {
+    "kind": "press",
+    "label": "Edit TPT Gaming channel",
+    "target": null,
+    "attrs": {
+      "aria-label": "Edit TPT Gaming channel",
+      "type": "button"
+    },
+    "classes": "open-edit-channel w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "ChannelManagement/main.2.1.2": {
+    "kind": "press",
+    "label": "Edit TPT Tech channel",
+    "target": null,
+    "attrs": {
+      "aria-label": "Edit TPT Tech channel",
+      "type": "button"
+    },
+    "classes": "open-edit-channel w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "ChannelManagement/main.3": {
+    "kind": "press",
+    "label": "Channel Routing & Automation Configure on-demand classification rules",
+    "target": "AutomationBuilder",
+    "attrs": {},
+    "classes": "rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container p-3.5 shadow-sm flex items-center justify-between gap-3"
+  },
+  "ChannelManagement/channel-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "channel-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "ChannelManagement/close-channel-sheet": {
+    "kind": "press",
+    "label": "Close channel sheet",
+    "target": null,
+    "attrs": {
+      "id": "close-channel-sheet",
+      "aria-label": "Close channel sheet",
+      "type": "button"
+    },
+    "classes": "w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "ChannelManagement/channel-sheet.2.3.2": {
+    "kind": "input",
+    "label": "",
+    "attrs": {
+      "value": "TPT Gaming",
+      "type": "text"
+    }
+  },
+  "ChannelManagement/channel-sheet.2.4.2": {
+    "kind": "input",
+    "label": "",
+    "attrs": {
+      "value": "#valorant #tptgaming #clutch",
+      "type": "text"
+    }
+  },
+  "ChannelManagement/cancel-channel-sheet": {
+    "kind": "press",
+    "label": "Cancel",
+    "target": null,
+    "attrs": {
+      "id": "cancel-channel-sheet",
+      "type": "button"
+    },
+    "classes": "flex-1 min-h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-body text-label-lg"
+  },
+  "ChannelManagement/save-channel-sheet": {
+    "kind": "press",
+    "label": "Save Channel",
+    "target": null,
+    "attrs": {
+      "id": "save-channel-sheet",
+      "type": "button"
+    },
+    "classes": "flex-1 min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg shadow-sm"
+  },
+  "AutomationBuilder/header.1.1": {
+    "kind": "press",
+    "label": "Back to Settings",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Back to Settings"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "AutomationBuilder/run-rules-btn": {
+    "kind": "press",
+    "label": "Run Now",
+    "target": null,
+    "attrs": {
+      "id": "run-rules-btn",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-3.5 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-md inline-flex items-center gap-1 shadow-sm"
+  },
+  "AutomationBuilder/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "AutomationBuilder/main.2.1.2": {
+    "kind": "press",
+    "label": "Toggle Auto-Route Valorant Clips",
+    "target": null,
+    "attrs": {
+      "aria-label": "Toggle Auto-Route Valorant Clips",
+      "type": "button"
+    },
+    "classes": "rule-switch w-11 h-6 rounded-full bg-light-primary dark:bg-dark-primary p-0.5 flex items-center justify-end transition-colors"
+  },
+  "AutomationBuilder/main.3.1.2": {
+    "kind": "press",
+    "label": "Toggle Strip EXIF rule",
+    "target": null,
+    "attrs": {
+      "aria-label": "Toggle Strip EXIF rule",
+      "type": "button"
+    },
+    "classes": "rule-switch w-11 h-6 rounded-full bg-light-primary dark:bg-dark-primary p-0.5 flex items-center justify-end transition-colors"
+  },
+  "AutomationBuilder/main.4": {
+    "kind": "press",
+    "label": "Create Automation Rule",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-primary dark:text-dark-primary font-body text-label-lg inline-flex items-center justify-center gap-2"
+  },
+  "BackupRestore/header.1.1": {
+    "kind": "press",
+    "label": "Back to Settings",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Back to Settings"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "BackupRestore/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "BackupRestore/main.1.3": {
+    "kind": "press",
+    "label": "Create Backup Bundle",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 px-4 rounded-full bg-light-surface-container-lowest text-light-primary font-body text-label-lg inline-flex items-center justify-center gap-2 shadow-sm"
+  },
+  "BackupRestore/main.2.2.1.2": {
+    "kind": "choice",
+    "label": "Packages, Captions & Templates Metadata, bilingual copy & hashtag pools",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "BackupRestore/main.2.2.2.2": {
+    "kind": "choice",
+    "label": "Channels & Automation Rules Folder mappings & export presets",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "BackupRestore/main.2.2.3.2": {
+    "kind": "choice",
+    "label": "App Preferences & Theme Language, storage paths & lossless defaults",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "BackupRestore/main.4": {
+    "kind": "press",
+    "label": "Restore from .chbackup File",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm text-light-on-surface dark:text-dark-on-surface font-body text-label-lg inline-flex items-center justify-center gap-2"
+  },
+  "SettingsManagement/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SettingsManagement/main.1.2.1": {
+    "kind": "press",
+    "label": "Watched Folders 3 folders active",
+    "target": "SourceFolders",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/main.1.2.2": {
+    "kind": "press",
+    "label": "Channel Classification Rules Auto-route gameplay & tech clips",
+    "target": "ChannelManagement",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/main.1.2.3": {
+    "kind": "press",
+    "label": "Automation Rules When → If → Then on-demand flows",
+    "target": "AutomationBuilder",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/main.1.2.4": {
+    "kind": "press",
+    "label": "Publishing Templates 4 bilingual presets",
+    "target": "CaptionStudio",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/open-storage-sheet": {
+    "kind": "press",
+    "label": "Storage & Export Destinations 4.8 GB cached · /Movies/ContentHub",
+    "target": null,
+    "attrs": {
+      "id": "open-storage-sheet",
+      "type": "button"
+    },
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/open-prefs-sheet": {
+    "kind": "press",
+    "label": "Processing Preferences Prefer lossless · Preserve originals",
+    "target": null,
+    "attrs": {
+      "id": "open-prefs-sheet",
+      "type": "button"
+    },
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/main.2.2.3": {
+    "kind": "press",
+    "label": "Backup & Restoration Export rules, templates & queues",
+    "target": "BackupRestore",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/open-appearance-sheet": {
+    "kind": "press",
+    "label": "Appearance System / Light / Dark",
+    "target": null,
+    "attrs": {
+      "id": "open-appearance-sheet",
+      "type": "button"
+    },
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/open-lang-sheet": {
+    "kind": "press",
+    "label": "Language EN / Tiếng Việt",
+    "target": null,
+    "attrs": {
+      "id": "open-lang-sheet",
+      "type": "button"
+    },
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/main.3.2.3": {
+    "kind": "press",
+    "label": "Privacy & Android Permissions Storage access granted · Local-first",
+    "target": "PrivacyPermissions",
+    "attrs": {},
+    "classes": "w-full p-3.5 flex items-center justify-between text-left"
+  },
+  "SettingsManagement/nav.1": {
+    "kind": "press",
+    "label": "Home",
+    "target": "HomeWorkspace",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SettingsManagement/nav.2": {
+    "kind": "press",
+    "label": "Library",
+    "target": "ContentLibrary",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SettingsManagement/nav.3.1": {
+    "kind": "press",
+    "label": "Open Quick Actions",
+    "target": null,
+    "attrs": {
+      "aria-label": "Open Quick Actions"
+    },
+    "classes": "w-14 h-14 -mt-6 rounded-full bg-gradient-to-br from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary shadow-lg ring-4 ring-light-surface dark:ring-dark-surface flex items-center justify-center"
+  },
+  "SettingsManagement/nav.4": {
+    "kind": "press",
+    "label": "Publishing",
+    "target": "MultiAccountPublishing",
+    "attrs": {},
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"
+  },
+  "SettingsManagement/nav.5": {
+    "kind": "press",
+    "label": "Accounts",
+    "target": "AccountsManager",
+    "attrs": {
+      "aria-current": "page"
+    },
+    "classes": "flex flex-col items-center justify-center gap-0.5 text-light-primary dark:text-dark-primary"
+  },
+  "SettingsManagement/storage-sheet.1": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {},
+    "classes": "sheet-scrim fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "SettingsManagement/storage-sheet.2.3.2": {
+    "kind": "press",
+    "label": "Change",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high font-body text-label-sm"
+  },
+  "SettingsManagement/storage-sheet.2.4": {
+    "kind": "press",
+    "label": "Clear Temp Cache (4.8 GB)",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-11 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-lg"
+  },
+  "SettingsManagement/prefs-sheet.1": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {},
+    "classes": "sheet-scrim fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "SettingsManagement/prefs-sheet.2.3.2": {
+    "kind": "choice",
+    "label": "Prefer Lossless when compatible",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "SettingsManagement/prefs-sheet.2.4.2": {
+    "kind": "choice",
+    "label": "Preserve original source files",
+    "attrs": {
+      "type": "checkbox"
+    }
+  },
+  "SettingsManagement/prefs-sheet.2.5": {
+    "kind": "press",
+    "label": "Save Preferences",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-11 rounded-full bg-gradient-to-r from-light-primary to-light-secondary dark:from-dark-primary dark:to-dark-secondary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg"
+  },
+  "SettingsManagement/appearance-sheet.1": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {},
+    "classes": "sheet-scrim fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "SettingsManagement/appearance-sheet.2.3.1": {
+    "kind": "press",
+    "label": "System",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-md"
+  },
+  "SettingsManagement/appearance-sheet.2.3.2": {
+    "kind": "press",
+    "label": "Light",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-md"
+  },
+  "SettingsManagement/appearance-sheet.2.3.3": {
+    "kind": "press",
+    "label": "Dark",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-md"
+  },
+  "SettingsManagement/appearance-sheet.2.4.1": {
+    "kind": "press",
+    "label": "English",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-10 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-body text-label-md"
+  },
+  "SettingsManagement/appearance-sheet.2.4.2": {
+    "kind": "press",
+    "label": "Tiếng Việt",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "close-sheets min-h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-md"
+  },
+  "PrivacyPermissions/header.1.1": {
+    "kind": "press",
+    "label": "Back to Settings",
+    "target": "SettingsManagement",
+    "attrs": {
+      "aria-label": "Back to Settings"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "PrivacyPermissions/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "PrivacyPermissions/main.2.2.1.2": {
+    "kind": "press",
+    "label": "Granted",
+    "target": "SourceFolders",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm inline-flex items-center shrink-0"
+  },
+  "PrivacyPermissions/main.2.2.3.2": {
+    "kind": "press",
+    "label": "Enabled",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "perm-toggle min-h-8 px-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm shrink-0"
+  },
+  "PrivacyPermissions/main.2.2.4.2": {
+    "kind": "press",
+    "label": "Off",
+    "target": "TikTokAccountSwitcher",
+    "attrs": {},
+    "classes": "min-h-8 px-3 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm inline-flex items-center shrink-0"
+  },
+  "PrivacyPermissions/open-revoke-dialog": {
+    "kind": "press",
+    "label": "Reset Folder Permissions",
+    "target": null,
+    "attrs": {
+      "id": "open-revoke-dialog",
+      "type": "button"
+    },
+    "classes": "min-h-11 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-body text-label-lg inline-flex items-center justify-center gap-2"
+  },
+  "PrivacyPermissions/revoke-scrim": {
+    "kind": "press",
+    "label": "Dismiss overlay",
+    "target": null,
+    "attrs": {
+      "id": "revoke-scrim"
+    },
+    "classes": "fixed inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60"
+  },
+  "PrivacyPermissions/cancel-revoke": {
+    "kind": "press",
+    "label": "Cancel",
+    "target": null,
+    "attrs": {
+      "id": "cancel-revoke",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-md text-light-on-surface dark:text-dark-on-surface"
+  },
+  "PrivacyPermissions/confirm-revoke": {
+    "kind": "press",
+    "label": "Reset Access",
+    "target": null,
+    "attrs": {
+      "id": "confirm-revoke",
+      "type": "button"
+    },
+    "classes": "min-h-9 px-4 rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-body text-label-md"
+  },
+  "SharedOverlays/header.1.1": {
+    "kind": "press",
+    "label": "Back to Home",
+    "target": "HomeWorkspace",
+    "attrs": {
+      "aria-label": "Back to Home"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface dark:text-dark-on-surface shrink-0"
+  },
+  "SharedOverlays/theme-toggle": {
+    "kind": "press",
+    "label": "Toggle color theme",
+    "target": null,
+    "attrs": {
+      "id": "theme-toggle",
+      "aria-label": "Toggle color theme",
+      "type": "button"
+    },
+    "classes": "w-10 h-10 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low shadow-sm flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0"
+  },
+  "SharedOverlays/main.1.3.1": {
+    "kind": "press",
+    "label": "TikTok 1080p",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm"
+  },
+  "SharedOverlays/main.1.3.2": {
+    "kind": "press",
+    "label": "Lossless",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SharedOverlays/main.1.3.3": {
+    "kind": "press",
+    "label": "Compact",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 rounded bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SharedOverlays/main.3.2": {
+    "kind": "press",
+    "label": "Open in Lossless Cut",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 px-3 rounded flex items-center gap-3 text-left text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SharedOverlays/main.3.3": {
+    "kind": "press",
+    "label": "Add to Content Package",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 px-3 rounded flex items-center gap-3 text-left text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SharedOverlays/main.3.4": {
+    "kind": "press",
+    "label": "Remove from Workspace",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-10 px-3 rounded flex items-center gap-3 text-left text-light-error dark:text-dark-error"
+  },
+  "SharedOverlays/main.4.2.1": {
+    "kind": "press",
+    "label": "Keep Editing",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-4 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container font-body text-label-md text-light-on-surface dark:text-dark-on-surface"
+  },
+  "SharedOverlays/main.4.2.2": {
+    "kind": "press",
+    "label": "Discard",
+    "target": null,
+    "attrs": {
+      "type": "button"
+    },
+    "classes": "min-h-9 px-4 rounded-full bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-body text-label-md"
+  }
+}
